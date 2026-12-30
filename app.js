@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.1.0'; // muss zu VERSION in sw.js passen
+const APP_VERSION = '1.2.0'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);
@@ -346,6 +346,15 @@ document.addEventListener('keydown', e => {
   if (e.target.closest('button')) e.target.blur();
   press(c);
 });
+// Auf-/Zuklappen; von zwei Knöpfen in derselben Zeile ist immer nur ein Bereich offen.
+document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.parentElement.querySelectorAll('[data-toggle]').forEach(other => {
+    const show = open && other === b;
+    other.setAttribute('aria-expanded', String(show));
+    $(other.dataset.toggle).hidden = !show;
+  });
+});
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { const d = $(b.dataset.open); d.showModal(); d.scrollTop = 0; });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
@@ -381,7 +390,7 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', ask
 function showWaiting() {
   const waiting = Boolean(registration.waiting && navigator.serviceWorker.controller);
   $('updateTitle').textContent = waiting ? 'Update verfügbar' : 'Update';
-  $('updatePanel').classList.toggle('available', waiting);
+  $('updateTitle').parentElement.classList.toggle('available', waiting);
   $('updateBtn').textContent = waiting ? 'Update installieren' : 'Update prüfen';
   if (waiting) { updateText('Ein Update ist verfügbar.'); askForUpdate(); }
   return waiting;
