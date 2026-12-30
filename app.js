@@ -363,18 +363,27 @@ $('installBtn').onclick = async () => {
 };
 
 // ---------- Offline und Updates ----------
-let registration = null, installRequested = false, lastCheck = Date.now();
+let registration = null, installRequested = false, promptedWorker = null, lastCheck = Date.now();
 $('appVersion').textContent = APP_VERSION;
 const updateText = text => { $('updateStatus').textContent = text; };
 function offlineText(text, ready) {
   $('offlineStatus').classList.toggle('ready', ready);
   $('offlineStatus').lastElementChild.textContent = text;
 }
+// Fragt pro neuer Version einmal je Öffnen; ein anderes offenes Fenster wird nicht überdeckt.
+function askForUpdate() {
+  const worker = registration && registration.waiting;
+  if (!worker || !navigator.serviceWorker.controller || installRequested || worker === promptedWorker || document.querySelector('dialog[open]')) return;
+  promptedWorker = worker;
+  $('updateDialog').showModal();
+}
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', askForUpdate));
 function showWaiting() {
   const waiting = Boolean(registration.waiting && navigator.serviceWorker.controller);
-  $('updateBar').hidden = !waiting;
+  $('updateTitle').textContent = waiting ? 'Update verfügbar' : 'Update';
+  $('updatePanel').classList.toggle('available', waiting);
   $('updateBtn').textContent = waiting ? 'Update installieren' : 'Update prüfen';
-  if (waiting) updateText('Ein Update ist verfügbar.');
+  if (waiting) { updateText('Ein Update ist verfügbar.'); askForUpdate(); }
   return waiting;
 }
 function watchInstalling() {
@@ -389,6 +398,7 @@ async function checkOrInstallUpdate() {
   if (!registration) return;
   if (registration.waiting) {
     installRequested = true;
+    if ($('updateDialog').open) $('updateDialog').close();
     updateText('Update wird installiert …');
     registration.waiting.postMessage({type: 'SKIP_WAITING'});
     return;
@@ -413,6 +423,7 @@ async function setupServiceWorker() {
   showWaiting();
   watchInstalling();
   registration.addEventListener('updatefound', watchInstalling);
+  if (navigator.onLine) registration.update().catch(() => {}); // bei jedem Öffnen prüfen
   // Installierte Apps bleiben oft lange offen: beim Zurückkehren stündlich prüfen.
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !navigator.onLine || Date.now() - lastCheck < 3600000) return;

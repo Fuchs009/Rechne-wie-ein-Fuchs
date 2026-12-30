@@ -14,8 +14,6 @@ button:disabled{opacity:.4;cursor:default}
 :is(button,select,summary,a):focus-visible{outline:2px solid #a5ceff;outline-offset:2px}
 .primary{background:var(--light);color:#142339;border-color:var(--light);font-weight:750}
 
-.update-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#244737;border:1px solid #77b98e;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
-
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px}
 .hero h1{font-size:clamp(23px,6vw,37px);line-height:1.15;margin:0}
 .info-button{width:44px;padding:0;display:grid;place-items:center;background:none;border:0}
@@ -91,13 +89,17 @@ legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
 .rule-legend{display:grid;gap:5px;margin:8px 0;color:var(--muted)}
 .rule-legend span{display:flex;align-items:center;gap:7px;font-size:14px}
 
-.app-panel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;color:var(--muted)}
+.app-panel{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:12px;font-size:14px;color:var(--muted)}
+.app-panel[open]{padding-bottom:12px}
+.app-panel summary{padding:13px 0;font-size:16px;font-weight:700;color:#e6edf7;cursor:pointer}
+.app-panel.available{border-color:#77b98e}
+.app-panel.available summary{color:#a7e7b9}
 .app-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .offline{display:flex;align-items:center;gap:7px}
 .offline i{width:9px;height:9px;border-radius:50%;background:#8796a8}
 .offline.ready i{background:#4fc483}
-.app-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.app-actions button{flex:1 1 auto;color:var(--text)}
+#installBtn{width:100%;margin-top:12px}
+#updateBtn{width:100%;margin-top:10px;color:var(--text)}
 footer{text-align:center;font-size:12px;color:#9fb0c5;margin-top:18px}
 footer button{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px}
 
@@ -109,6 +111,7 @@ dialog p{font-size:14px;overflow-wrap:anywhere}
 dialog a{color:#a5ceff}
 dialog strong{color:var(--text)}
 dialog>.primary{width:100%;margin-top:8px}
+.dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .dialog-head{display:flex;align-items:center;justify-content:space-between}
 .close{width:44px;padding:0;font-size:22px}
 .info{padding-top:0}
