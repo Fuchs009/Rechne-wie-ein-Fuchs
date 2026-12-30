@@ -13,7 +13,8 @@ Rechenrätsel als installierbare, offlinefähige Web-App (PWA). Kein Build-Schri
 
 1. `VERSION` in `sw.js` und `APP_VERSION` in `app.js` auf dieselbe neue Nummer setzen. Sonst erhalten installierte Apps das Update nicht.
 2. `node --test tests/*.test.js` ausführen.
-3. Auf den veröffentlichten Branch bringen (GitHub Pages, Ordner `/`).
+3. „Aktueller Stand“ in `CLAUDE.md` anpassen (die Versionsnummer dort prüft der Test).
+4. Auf `main` bringen (GitHub Pages, Ordner `/`). Damit ist die Version live.
 
 ## Lokal starten
 

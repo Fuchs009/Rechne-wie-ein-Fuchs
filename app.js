@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.2.0'; // muss zu VERSION in sw.js passen
+const APP_VERSION = '1.2.1'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);

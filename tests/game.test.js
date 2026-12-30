@@ -34,8 +34,9 @@ test('Jede Einstellung erzeugt gültige, abwechslungsreiche Rätsel', () => {
   }
 });
 
-test('App und Service Worker haben dieselbe Version, alle Dateien existieren', () => {
+test('App und Service Worker haben dieselbe Version, Projektnotizen sind aktuell, alle Dateien existieren', () => {
   const app = read('app.js').match(/APP_VERSION = '([^']+)'/)[1], sw = read('sw.js');
   assert.equal(sw.match(/VERSION = '([^']+)'/)[1], app);
+  assert.ok(read('CLAUDE.md').includes(`Aktueller Stand (Version ${app},`), 'Aktueller Stand in CLAUDE.md anpassen');
   for (const f of sw.match(/ASSETS = \[([^\]]+)\]/)[1].match(/'[^']+'/g)) assert.ok(fs.existsSync(path.join(__dirname, '..', f.slice(1, -1))), f);
 });

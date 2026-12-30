@@ -7,6 +7,14 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 - Auf Deutsch antworten, einfach und Schritt für Schritt. Der Besitzer ist kein Entwickler und arbeitet meist am Android-Handy.
 - Das Repository ist öffentlich: keine Passwörter, Schlüssel oder privaten Daten ablegen.
 
+## Ablauf bei einer Änderung
+1. Auf einem eigenen Branch arbeiten, vorher den neuesten Stand von `main` holen.
+2. Betroffene Texte mit ändern: Kurzanleitung (`infoDialog`), Spielregeln (`rulesPanel`), bei Bedarf Datenschutz, „App installieren“ und „Aktueller Stand“ hier.
+3. Versionsnummer in `sw.js`, `app.js` und unten bei „Aktueller Stand“ erhöhen, dann `node --test tests/*.test.js`.
+4. Im Browser prüfen: Breiten 320, 400 und 1000 px, alles Aufklappbare und alle Fenster. Bei Änderungen an `sw.js` oder den Updates ein echtes Update von einer Version auf die nächste durchspielen (Ja, Nein, offline).
+5. Dem Besitzer Bilder zeigen und fragen, ob es live gehen soll. Erst danach auf `main` pushen.
+6. Prüfen, dass https://rechnen.fuchs-boule.de die neue Version ausliefert, und einfach erklären, wie das Update aufs Handy kommt.
+
 ## Veröffentlichung
 - GitHub Pages liefert `main`, Ordner `/`, aus. Jeder Push auf `main` geht sofort live, deshalb vorher fragen.
 - Bei jeder Änderung an der App `VERSION` in `sw.js` und `APP_VERSION` in `app.js` gleich erhöhen, sonst bekommen installierte Apps kein Update.
@@ -14,7 +22,7 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 - `CNAME` nicht löschen. DNS liegt bei Febas: `rechnen` als CNAME auf `fuchs009.github.io`. „Enforce HTTPS“ ist an.
 - Bei einer neuen Subdomain zuerst den DNS-Eintrag anlegen, dann die Adresse bei GitHub eintragen. Andersherum merkt sich GitHub bis zu 24 Stunden die alte Antwort.
 
-## Aktueller Stand (Version 1.2.0, Dezember 2026)
+## Aktueller Stand (Version 1.2.1, Dezember 2026)
 - Kopfzeile: Titel, Info-Knopf (i), Fuchs. Der Info-Knopf öffnet `infoDialog` („So wird gespielt“) mit bebilderter Kurzanleitung und 3 Beispielen.
 - Darunter in einer Zeile: links „Einstellungen“ (aufklappbar), rechts „Neues Spiel“. Dann Spielfeld und Tastatur.
 - Unter der Tastatur in einer Zeile: links „Lösung anzeigen“, rechts Versuche.
