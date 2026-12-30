@@ -4,7 +4,7 @@ Rechenrätsel als installierbare, offlinefähige Web-App (PWA). Kein Build-Schri
 
 | Datei | Inhalt |
 | --- | --- |
-| `index.html`, `style.css` | Seite, Spielregeln, Impressum, Datenschutz |
+| `index.html`, `style.css` | Seite, Kurzanleitung (Info-Knopf), Spielregeln, Impressum, Datenschutz |
 | `game.js` | Spiellogik: Rätsel erzeugen, prüfen, Farbsignale |
 | `app.js` | Oberfläche, Speichern, Ergebnis-Karte, Installation, Updates |
 | `sw.js` | Offline-Betrieb und Updates |

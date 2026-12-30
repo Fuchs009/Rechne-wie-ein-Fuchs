@@ -14,12 +14,20 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 - `CNAME` nicht löschen. DNS liegt bei Febas: `rechnen` als CNAME auf `fuchs009.github.io`. „Enforce HTTPS“ ist an.
 - Bei einer neuen Subdomain zuerst den DNS-Eintrag anlegen, dann die Adresse bei GitHub eintragen. Andersherum merkt sich GitHub bis zu 24 Stunden die alte Antwort.
 
+## Aktueller Stand (Version 1.1.0, Dezember 2026)
+- Kopfzeile: Titel, Info-Knopf (i), Fuchs. Der Info-Knopf öffnet `infoDialog` („So wird gespielt“) mit bebilderter Kurzanleitung und 3 Beispielen.
+- Darunter: Versuche und „Neues Spiel“, Einstellungen (einklappbar), Spielfeld, Tastatur, „Lösung anzeigen“.
+- Unten: „Spielregeln & Beispiele“ (ausführlich, einklappbar), „App installieren“ (nur im Browser), „Update“ (einklappbar: Offline-Status, Version, Update prüfen), Impressum und Datenschutz.
+- Updates: Bei jedem Öffnen wird automatisch gesucht. Wartet eine neue Version, fragt `updateDialog` mit Ja/Nein. Nach „Nein“ aktiviert der Browser sie meist von selbst, sobald die App ganz geschlossen war.
+- Diesen Abschnitt bei jeder neuen Version mitpflegen.
+
 ## Entscheidungen
+- Startseite kurz halten: Der Besitzer hat Untertitel, Kurzinfo neben „Einstellungen“, Hinweistext unter den Rechenarten und den Fußzeilen-Spruch bewusst entfernen lassen. Erklärungen gehören in den Info-Knopf.
 - Schlicht: kein Framework, kein Build-Schritt, keine Abhängigkeiten, kein Tracking.
 - Spielstand nur lokal (`localStorage`, Schlüssel `rechne-wie-ein-fuchs-v1`). Alte Spielstände müssen nach Updates lesbar bleiben.
 - App-Icon: ganzer Fuchs mit +, −, ×, ÷ auf schwarzem Hintergrund (Wunsch des Besitzers).
 - Rätsel vermeiden die Zahl 0 in der Rechnung, damit nichts Triviales wie 0÷7÷3=0 entsteht.
-- Ändert sich, welche Daten gespeichert oder übertragen werden, auch den Datenschutztext in `index.html` anpassen. Neue Funktionen in den Spielregeln ergänzen.
+- Ändert sich, welche Daten gespeichert oder übertragen werden, auch den Datenschutztext in `index.html` anpassen. Neue Funktionen in der Kurzanleitung (`infoDialog`) und in den Spielregeln ergänzen; Beispiele dort mit `score` und `validate` aus `game.js` nachprüfen.
 
 ## Ideen
 - Statistik der gelösten Rätsel (noch nicht gebaut).
