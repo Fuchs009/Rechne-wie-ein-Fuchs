@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.0.0'; // muss zu VERSION in sw.js passen
+const APP_VERSION = '1.1.0'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);
@@ -77,7 +77,6 @@ function render() {
   }));
 
   $('count').textContent = history.length;
-  $('settingsSummary').textContent = `${n} Felder · ${allowed.map(display).join(' ')} · ${modeLabel()}`;
   $('keyboard').hidden = done;
   $('endActions').hidden = !done;
   $('share').hidden = !won || !canShareFiles;
@@ -347,7 +346,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest('button')) e.target.blur();
   press(c);
 });
-document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $(b.dataset.open).showModal());
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { const d = $(b.dataset.open); d.showModal(); d.scrollTop = 0; });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 // ---------- Installation ----------

@@ -1,6 +1,6 @@
 'use strict';
 // Bei jeder Veröffentlichung VERSION hier und APP_VERSION in app.js erhöhen.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const PREFIX = 'rechne-wie-ein-fuchs-';
 const CACHE = PREFIX + VERSION;
 const SHELL = new URL('./', self.registration.scope).href;
