@@ -11,9 +11,9 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 1. Auf einem eigenen Branch arbeiten, vorher den neuesten Stand von `main` holen.
 2. Betroffene Texte mit ändern: Kurzanleitung (`infoDialog`), Spielregeln (`rulesPanel`), bei Bedarf Datenschutz, „App installieren“ und „Aktueller Stand“ hier.
 3. Versionsnummer in `sw.js`, `app.js` und unten bei „Aktueller Stand“ erhöhen, oben in `neuigkeiten.js` eintragen, was neu ist (nach dem Gleichheitszeichen reines JSON, Aufbau nie ändern: die alte Version liest es vor dem Update). Dann `node --test tests/*.test.js` und `NODE_PATH=$(npm root -g) node tests/update.browser.js <Ordner für Bilder> origin/main`.
-4. Im Browser prüfen: Breiten 320, 400 und 1000 px, alles Aufklappbare und alle Fenster. Bei Änderungen an `sw.js` oder den Updates ein echtes Update von einer Version auf die nächste durchspielen (Ja, Nein, offline).
+4. Im Browser prüfen: Breiten 320, 400 und 1000 px, alles Aufklappbare und alle Fenster. Bei Änderungen an `sw.js` oder den Updates ein echtes Update von einer Version auf die nächste durchspielen (Jetzt aktualisieren, Später, offline).
 5. Dem Besitzer Bilder zeigen und fragen, ob es live gehen soll. Erst danach auf `main` pushen.
-6. Prüfen, dass https://rechnen.fuchs-boule.de die neue Version ausliefert, und einfach erklären, wie das Update aufs Handy kommt.
+6. Prüfen, dass https://rechnen.fuchs-boule.de die neue Version ausliefert, und einfach erklären, wie das Update aufs Handy kommt. Danach auch die Übersicht `Fuchs_Apps_Uebersicht.txt` (alle fünf Apps, ohne Schlüssel und PIN) erneuern und mitschicken: Versionen, Offenes, was zu tun ist. Alle Textdateien müssen auch nach einem Jahr ohne Vorwissen reichen (Wunsch des Eigentümers, 31.12.2026).
 
 ## Veröffentlichung
 - GitHub Pages liefert `main`, Ordner `/`, aus. Jeder Push auf `main` geht sofort live, deshalb vorher fragen.
