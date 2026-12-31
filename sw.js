@@ -1,10 +1,10 @@
 'use strict';
 // Bei jeder Veröffentlichung VERSION hier und APP_VERSION in app.js erhöhen.
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 const PREFIX = 'rechne-wie-ein-fuchs-';
 const CACHE = PREFIX + VERSION;
 const SHELL = new URL('./', self.registration.scope).href;
-const ASSETS = ['style.css', 'game.js', 'app.js', 'manifest.webmanifest', 'fox.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
+const ASSETS = ['style.css', 'fuchsfenster.css', 'fuchsfenster.js', 'neuigkeiten.js', 'fuchs.webp', 'game.js', 'app.js', 'manifest.webmanifest', 'fox.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 const urls = [SHELL, ...ASSETS.map(asset => new URL(asset, SHELL).href)];
 
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -23,7 +23,11 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const key of await caches.keys()) if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key);
+  const old = (await caches.keys()).filter(key => key.startsWith(PREFIX) && key !== CACHE);
+  // Bisherige Version merken, damit die App danach „von … auf …“ zeigen kann. Die kleinste war aktiv, größere wurden nur geladen.
+  const from = old.map(key => key.slice(PREFIX.length)).sort((a, b) => a.localeCompare(b, 'en', {numeric: true}))[0];
+  if (from) await (await caches.open(CACHE)).put(SHELL + 'vorher', new Response(from));
+  for (const key of old) await caches.delete(key);
   await self.clients.claim();
 })()));
 

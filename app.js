@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.2.1'; // muss zu VERSION in sw.js passen
+const APP_VERSION = '1.3.0'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);
@@ -372,27 +372,30 @@ $('installBtn').onclick = async () => {
 };
 
 // ---------- Offline und Updates ----------
-let registration = null, installRequested = false, promptedWorker = null, lastCheck = Date.now();
+let registration = null, installRequested = false, lastCheck = Date.now();
 $('appVersion').textContent = APP_VERSION;
 const updateText = text => { $('updateStatus').textContent = text; };
 function offlineText(text, ready) {
   $('offlineStatus').classList.toggle('ready', ready);
   $('offlineStatus').lastElementChild.textContent = text;
 }
-// Fragt pro neuer Version einmal je Öffnen; ein anderes offenes Fenster wird nicht überdeckt.
-function askForUpdate() {
-  const worker = registration && registration.waiting;
-  if (!worker || !navigator.serviceWorker.controller || installRequested || worker === promptedWorker || document.querySelector('dialog[open]')) return;
-  promptedWorker = worker;
-  $('updateDialog').showModal();
-}
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', askForUpdate));
+const updateWaiting = () => Boolean(registration && registration.waiting && navigator.serviceWorker.controller);
+// Update-Fenster des Fuchses und „Weiterleiten“ (fuchsfenster.js): Das Update-Fenster wartet, bis kein anderes Fenster offen ist.
+FuchsFenster.start({
+  version: APP_VERSION, prefix: 'rechne-wie-ein-fuchs-', url: 'https://rechnen.fuchs-boule.de/', betreff: 'Rechne wie ein Fuchs',
+  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 Errate die geheime Rechnung! Das Rechenrätsel ist kostenlos und klappt auch ohne Internet:',
+  sicher: 'Dein Rätsel und deine Einstellungen bleiben erhalten.',
+  wartet: updateWaiting,
+  installieren() { installRequested = true; updateText('Update wird installiert …'); registration.waiting.postMessage({type: 'SKIP_WAITING'}); }
+});
+$('newsBtn').onclick = FuchsFenster.neuigkeiten;
+$('forwardBtn').onclick = FuchsFenster.teilen;
 function showWaiting() {
-  const waiting = Boolean(registration.waiting && navigator.serviceWorker.controller);
+  const waiting = updateWaiting();
   $('updateTitle').textContent = waiting ? 'Update verfügbar' : 'Update';
   $('updateTitle').parentElement.classList.toggle('available', waiting);
   $('updateBtn').textContent = waiting ? 'Update installieren' : 'Update prüfen';
-  if (waiting) { updateText('Ein Update ist verfügbar.'); askForUpdate(); }
+  if (waiting) { updateText('Ein Update ist verfügbar.'); FuchsFenster.angebot(); }
   return waiting;
 }
 function watchInstalling() {
@@ -405,13 +408,7 @@ function watchInstalling() {
 }
 async function checkOrInstallUpdate() {
   if (!registration) return;
-  if (registration.waiting) {
-    installRequested = true;
-    if ($('updateDialog').open) $('updateDialog').close();
-    updateText('Update wird installiert …');
-    registration.waiting.postMessage({type: 'SKIP_WAITING'});
-    return;
-  }
+  if (updateWaiting()) { FuchsFenster.angebot(true); return; }
   if (!navigator.onLine) { updateText('Für die Update-Prüfung brauchst du kurz eine Internetverbindung.'); return; }
   $('updateBtn').disabled = true;
   updateText('Suche nach neuer Version …');
@@ -423,7 +420,7 @@ async function checkOrInstallUpdate() {
   } catch { updateText('Update-Prüfung nicht möglich. Bitte später erneut versuchen.'); }
   finally { $('updateBtn').disabled = false; }
 }
-document.querySelectorAll('[data-update]').forEach(b => b.onclick = checkOrInstallUpdate);
+$('updateBtn').onclick = checkOrInstallUpdate;
 
 async function setupServiceWorker() {
   if (!('serviceWorker' in navigator)) throw Error('Service Worker nicht unterstützt');
