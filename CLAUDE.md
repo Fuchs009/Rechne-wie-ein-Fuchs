@@ -22,7 +22,7 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 - `CNAME` nicht löschen. DNS liegt bei Febas: `rechnen` als CNAME auf `fuchs009.github.io`. „Enforce HTTPS“ ist an.
 - Bei einer neuen Subdomain zuerst den DNS-Eintrag anlegen, dann die Adresse bei GitHub eintragen. Andersherum merkt sich GitHub bis zu 24 Stunden die alte Antwort.
 
-## Aktueller Stand (Version 1.3.0, Dezember 2026)
+## Aktueller Stand (Version 1.3.1, Dezember 2026)
 - Kopfzeile: Titel, Info-Knopf (i), Fuchs. Der Info-Knopf öffnet `infoDialog` („So wird gespielt“) mit bebilderter Kurzanleitung und 3 Beispielen.
 - Darunter in einer Zeile: links „Einstellungen“ (aufklappbar), rechts „Neues Spiel“. Dann Spielfeld und Tastatur.
 - Unter der Tastatur in einer Zeile: links „Lösung anzeigen“, rechts Versuche.
