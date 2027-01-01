@@ -28,7 +28,7 @@
   const FARBE = {2: '#33465c', 4: '#3b5a7d', 8: '#2f6f9f', 16: '#1f7f8f', 32: '#21864e', 64: '#5b8c2a', 128: '#a3740f', 256: '#b85c1a', 512: '#a63840', 1024: '#8a3f9c', 2048: '#c79a1e', 4096: '#d9731a'};
   add('z2048', {
     name: 'Doppelfuchs', icon: '🔢', hint: 'Wische über das Feld oder nutze die Pfeile.',
-    opts: [{k: 'ziel', label: 'Ziel', d: 2048, v: [[256, '256 (Kinder)'], [512, '512'], [1024, '1024'], [2048, '2048'], [4096, '4096 (Profi)']]}, {k: 'n', label: 'Feld', d: 4, v: [[4, '4×4'], [5, '5×5 (leichter)']]}],
+    opts: [{k: 'ziel', label: 'Ziel', d: 1024, v: [[128, '128 (Kinder)'], [256, '256'], [512, '512'], [1024, '1024 (Profi)']]}, {k: 'n', label: 'Feld', d: 4, v: [[4, '4×4'], [5, '5×5 (leichter)']]}],
     create(o) { const v = Array(o.n * o.n).fill(0); M.z2048.add(v); M.z2048.add(v); return {v, points: 0, old: null, fresh: [], hit: []}; },
     valid: (s, o) => Array.isArray(s.v) && s.v.length === o.n * o.n && s.v.every(x => x === 0 || x in FARBE) && Number.isInteger(s.points) && Array.isArray(s.fresh) && Array.isArray(s.hit),
     board: (s, o) => grid(o.n, s.v.map((x, i) => `<div class="m-cell num${s.fresh.includes(i) ? ' fresh' : ''}${s.hit.includes(i) ? ' hit' : ''}" style="${x ? 'background:' + FARBE[x] : ''}${x > 999 ? ';font-size:calc(32cqw/var(--n))' : ''}" role="img" aria-label="${at(i, o.n)}: ${x || 'leer'}">${x || ''}</div>`), 'gap'),
@@ -58,7 +58,7 @@
       + beispiel('Beispiel: nach links wischen', flow(fig(4, '- 2:b - 2:b 4:b - 8:b -', 'Vorher: 2 und 2 in der ersten Reihe, 4 und 8 in der zweiten', 30), fig(4, '4:g - - - 4:b 8:b - -', 'Nachher: 4 in der ersten Reihe, 4 und 8 links in der zweiten', 30)) + '<p>Die beiden 2 werden zur 4. Die 4 und die 8 sind verschieden, sie rutschen nur nach links.</p>')
       + beispiel('Fuchs-Trick', fig(4, '64:y 32:y 16:b 8:b - 2:b 4:b 2:b', 'Die größten Zahlen liegen oben in einer Ecke', 38) + '<p>Halte deine größte Zahl immer in einer Ecke. So blockiert sie nicht.</p>')
       + knoepfe(['👉', 'Wischen', 'Mit dem Finger über das Feld. Die Pfeiltasten unten gehen auch.'], ZURUECK, ['🏆', 'Punkte', 'Jede zusammengeschobene Zahl bringt so viele Punkte, wie draufsteht.'])
-      + passt(['🐣', 'Kinder', 'Ziel 256 auf 5×5'], ['🦊', 'Zum Knobeln', 'Ziel 1024 oder 2048'], ['🏆', 'Profis', 'Ziel 4096 auf 4×4']),
+      + passt(['🐣', 'Kinder', 'Ziel 128 auf 5×5'], ['🦊', 'Zum Knobeln', 'Ziel 256 oder 512'], ['🏆', 'Profis', 'Ziel 1024 auf 4×4']),
     regeln: '<h2>So läuft ein Zug</h2><ul><li>Alle Zahlen rutschen so weit wie möglich in die gewählte Richtung.</li><li>Zwei gleiche Zahlen, die sich berühren, werden zu einer. Jede Zahl verbindet sich pro Zug höchstens einmal: Aus 2, 2, 2, 2 werden zwei 4.</li><li>Danach erscheint an einer zufälligen freien Stelle eine 2 oder seltener eine 4.</li><li><b>Zurück</b> nimmt genau einen Zug zurück.</li></ul><h2>Ende</h2><p>Erreichst du die Zielzahl, hast du gewonnen. Ist alles voll und kein Zug mehr möglich, endet die Runde. Deine Punkte zählen in beiden Fällen für den Bestwert.</p>'
   });
 

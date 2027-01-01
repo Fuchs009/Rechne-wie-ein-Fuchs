@@ -28,13 +28,14 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 - `CNAME` nicht löschen. DNS liegt bei Febas: `rechnen` als CNAME auf `fuchs009.github.io`. „Enforce HTTPS“ ist an.
 - Bei einer neuen Subdomain zuerst den DNS-Eintrag anlegen, dann die Adresse bei GitHub eintragen. Andersherum merkt sich GitHub bis zu 24 Stunden die alte Antwort.
 
-## Aktueller Stand (Version 1.5.1, Januar 2027)
+## Aktueller Stand (Version 1.5.2, Januar 2027)
 - 13 Spiele in einer App: Der Knopf „Spiele“ in der Kopfzeile zeigt das laufende Spiel und öffnet die Auswahl `gamesDialog` mit Kacheln (`data-play`). Was nur zu einem Spiel gehört, steht in `index.html` in Blöcken mit `data-game`; `spiele.js` blendet sie um und meldet den Wechsel als Ereignis `spiel`. Update, Fußzeile und die Regeln zu Update und Weiterleiten gelten für alle.
 - Eigene Blöcke haben Rechenrätsel (`rechnen`), Gitterfuchs (`sudoku`) und Kopfrechnen (`kopf`). Die zehn weiteren teilen sich den Block `mehr`: Doppelfuchs (`z2048`), Zahlen-Ziel (`ziel`), Rahmenfuchs (`rechensudoku`), Summenfuchs (`kakuro`), Minenfuchs (`minen`), Zahlenbild (`bild`), Zahlenschloss (`schloss`), Zahlenreihe (`reihe`), Fuchspaare (`memory`), Schiebepuzzle (`schieben`).
 - Aufbau jedes Spiels: Einstellungen | Neues Spiel, Spielfeld, Statuszeile, Tasten, Lösung anzeigen | Zähler, Spielregeln | Update. Diese Reihenfolge beibehalten (Wunsch des Besitzers).
 - Neues Spiel hinzufügen: Logik in `mehr-logik.js`, `add('<id>', {…})` in `mehr-spiele.js` (Felder oben in `mehr.js` erklärt; `info` mit mindestens zwei Zeichnungen über `fig`, `regeln`), Kachel im `gamesDialog`, Tests in `mehr.test.js` und `mehr.browser.js`. Im Spielstand `s` sind `done`, `moved` und `endAt` für das Gerüst reserviert.
 - Alle erzeugten Rätsel sind lösbar: Rechen-Sudoku und Kakuro eindeutig (Kakuro notfalls mit vorgegebenen Zahlen), Zahlenbild und Minenfuchs ohne Raten, Schiebepuzzle nach Paritätsprüfung. Neue Bilder in `BILDER` prüft der Test.
 - Kopfrechnen (`kopfrechnen.js`, `kopfrechnen-app.js`): 30, 60 oder 120 Sekunden, drei Stufen, wählbare Rechenarten, kein OK nötig. Gespeichert werden nur Einstellungen und Bestwerte, nicht die laufende Runde. Kurzanleitung `kopfInfo`.
+- Doppelfuchs: Ziele 128 bis 1024. Höher absichtlich nicht, damit die Zahl 2048 (bekannter Spielname) nirgends vorkommt (Wunsch des Besitzers).
 - Gitterfuchs: 4×4, 6×6, 9×9, Diagonal 9×9. Die Stufe richtet sich nach den nötigen Denkschritten (`solve` in `sudoku.js`), jedes Rätsel ist ohne Raten lösbar. Schwer und Fuchs-Profi nur bei 9×9. Notizen, Zurück, Tipp, Fehler und Zeit abschaltbar. Eigene Kurzanleitung `sudokuInfo`, eigene Regeln, eigene Ergebnis-Karte.
 - Kopfzeile: links Titel in zwei Zeilen, darunter Info-Knopf (i), in der Mitte der Knopf „Spiele“, rechts der Fuchs. Der Info-Knopf öffnet die Anleitung des laufenden Spiels, beim Rechenrätsel `infoDialog` („So wird gespielt“) mit bebilderter Kurzanleitung und 3 Beispielen.
 - Darunter in einer Zeile: links „Einstellungen“ (aufklappbar), rechts „Neues Spiel“. Dann Spielfeld und Tastatur.

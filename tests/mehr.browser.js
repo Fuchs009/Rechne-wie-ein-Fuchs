@@ -50,14 +50,14 @@ const server = http.createServer((q, r) => {
   async function namen() {
     const p = await offen(400, 860), alle = await p.$$eval('#gamesDialog [data-play]', l => l.map(e => e.dataset.play));
     assert.equal(alle.length, 13);
-    const verboten = /memory|sudoku|kakuro|kenken|mastermind|minesweeper|nonogramm?|picross|wordle|(?<!oder |1024, )2048/i;
+    const verboten = /memory|sudoku|kakuro|kenken|mastermind|minesweeper|nonogramm?|picross|wordle|2048/i;
     for (const id of alle) {
       await p.evaluate(x => document.querySelector(`#gamesDialog [data-play=${x}]`).click(), id);
       if (ids.includes(id)) await fertig(p, id);
       await p.evaluate(() => document.querySelector('.info-button, #infoButton')?.click());
       const text = await p.evaluate(() => {
         const d = document.documentElement.cloneNode(true);
-        d.querySelectorAll('script,style,option').forEach(e => e.remove());
+        d.querySelectorAll('script,style').forEach(e => e.remove());
         return [document.title, d.textContent, JSON.stringify(window.FUCHS_NEUIGKEITEN || ''), ...[...d.querySelectorAll('*')].flatMap(e => ['aria-label', 'title', 'alt', 'content', 'placeholder'].map(a => e.getAttribute(a) || ''))].join('\n');
       });
       assert(text.length > 5000 && /Impressum/.test(text) && /Datenschutz/.test(text));

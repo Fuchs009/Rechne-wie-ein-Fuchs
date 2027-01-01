@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), M = require('../mehr-logik.js');
 const mal = (n, f) => { for (let i = 0; i < n; i++) f(i); };
 
-test('2048: schieben, verbinden, Ende erkennen', () => {
+test('Doppelfuchs: schieben, verbinden, Ende erkennen', () => {
   const {move, stuck} = M.z2048, zeile = (r, d = 0) => move([...r, ...Array(12).fill(0)], 4, d);
   assert.deepEqual(zeile([2, 2, 2, 2]).v.slice(0, 4), [4, 4, 0, 0]);
   assert.deepEqual(zeile([0, 2, 0, 2]).v.slice(0, 4), [4, 0, 0, 0]);
