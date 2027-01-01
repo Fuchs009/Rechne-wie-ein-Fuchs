@@ -61,6 +61,9 @@ const server = http.createServer((q, r) => {
         return [document.title, d.textContent, JSON.stringify(window.FUCHS_NEUIGKEITEN || ''), ...[...d.querySelectorAll('*')].flatMap(e => ['aria-label', 'title', 'alt', 'content', 'placeholder'].map(a => e.getAttribute(a) || ''))].join('\n');
       });
       assert(text.length > 5000 && /Impressum/.test(text) && /Datenschutz/.test(text));
+      // Jedes Spiel wird mit Zeichnungen erklärt: in der Kurzanleitung und in den ausführlichen Regeln
+      const bilder = await p.evaluate(() => { const r = document.getElementById('rulesPanel'); return [document.querySelectorAll('dialog[open] [role=img]').length, [...r.querySelectorAll('[role=img]')].filter(e => !e.closest('[data-game][hidden]') && e.closest('[data-game]')).length, r.querySelectorAll('.plan').length]; });
+      assert(bilder[0] >= 2 && bilder[1] >= 1 && bilder[2] === 1, `${id}: zu wenige Zeichnungen ${bilder}`);
       const t = text.match(verboten);
       assert(!t, `${id}: verbotener Name „${t && text.slice(Math.max(0, t.index - 40), t.index + 30)}“`);
       await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));

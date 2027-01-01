@@ -208,8 +208,13 @@ const MehrSpiele = (() => {
   });
 
   // ---------- Regeln, Anleitung und Wechsel ----------
-  const more = d => `<h2>Einstellungen und neues Spiel</h2><p>Unter <b>Einstellungen</b> wählst du ${d.opts.map(x => `<b>${x.label}</b> (${x.v.map(v => v[1]).join(', ')})`).join(' und ')}. Die App merkt sich deine Auswahl. Eine Änderung startet ein neues Spiel. Hast du schon angefangen, wirst du vorher gefragt.</p>
-<h2>Pause, Ende und Ergebnis-Karte</h2><ul><li><b>Pause machen:</b> Dein Spiel wird auf deinem Gerät gespeichert, getrennt von den anderen Spielen.</li>${d.solve ? '<li><b>Lösung anzeigen:</b> Beendet die Runde und zählt nicht als Sieg.</li>' : ''}${d.score ? `<li><b>Bestwert:</b> Die App merkt sich für jede Einstellung dein bestes Ergebnis${d.low ? ' – je weniger, desto besser' : ''}.</li>` : ''}<li><b>Teilen und Bild speichern:</b> Nach einem Sieg bekommst du eine Ergebnis-Karte als Bild. Es wird nichts automatisch verschickt.</li></ul>`;
+  const punkte = l => `<ul class="info-list">${l.map(([i, n, t]) => `<li><span class="info-icon" aria-hidden="true">${i}</span><span><b>${n}:</b> ${t}</span></li>`).join('')}</ul>`;
+  const more = d => `<h2>⚙️ Einstellungen und neues Spiel</h2><p>Unter <b>Einstellungen</b> wählst du ${d.opts.map(x => `<b>${x.label}</b> (${x.v.map(v => v[1]).join(', ')})`).join(' und ')}. Die App merkt sich deine Auswahl. Eine Änderung startet ein neues Spiel. Hast du schon angefangen, wirst du vorher gefragt.</p>
+<h2>🏁 Pause, Ende und Ergebnis-Karte</h2>${punkte([
+    ['💾', 'Pause machen', 'Dein Spiel wird auf deinem Gerät gespeichert, getrennt von den anderen Spielen.'],
+    ...(d.solve ? [['💡', 'Lösung anzeigen', 'Beendet die Runde und zählt nicht als Sieg.']] : []),
+    ...(d.score ? [['🏆', 'Bestwert', `Die App merkt sich für jede Einstellung dein bestes Ergebnis${d.low ? ' – je weniger, desto besser' : ''}.`]] : []),
+    ['🖼️', 'Teilen und Bild speichern', 'Nach einem Sieg bekommst du eine Ergebnis-Karte als Bild. Es wird nichts automatisch verschickt.']])}`;
   addEventListener('spiel', e => {
     active = Object.hasOwn(games, e.detail);
     if (!active) return;

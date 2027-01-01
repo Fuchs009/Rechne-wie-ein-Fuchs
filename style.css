@@ -314,3 +314,8 @@ main:not([data-play="rechnen"]){max-width:620px}
 .fig-list{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px}
 .fig-list .fig{margin:3px 0}
 .demo{width:144px;--b:#45596f;--bb:#a9c4e2;container-type:inline-size;margin:8px 0}
+.rules .info-list{padding:0;margin:8px 0}.rules .info-list li+li{margin-top:0}
+.plan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,250px);margin:10px auto;padding:10px;border:2px solid var(--button-line);border-radius:18px}
+.plan span{grid-column:span 2;position:relative;display:grid;place-items:center;min-height:34px;background:var(--button);border:1px solid var(--button-line);border-radius:7px;color:var(--text);font-size:17px}
+.plan .w3{grid-column:span 3}.plan .w6{grid-column:span 6}.plan .feld{min-height:84px;font-size:30px}.plan .f-o{background:none;border-color:transparent;font-size:24px}
+.plan i{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#d7e6fb;color:#10151d;font:700 11px/1 system-ui,sans-serif}

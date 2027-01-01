@@ -21,7 +21,7 @@
 ## Neue Version veröffentlichen
 
 1. `VERSION` in `sw.js` und `APP_VERSION` in `app.js` auf dieselbe neue Nummer setzen und oben in `neuigkeiten.js` eintragen, was neu ist. Sonst erhalten installierte Apps das Update nicht.
-2. `node --test tests/*.test.js` ausführen, dazu `NODE_PATH=$(npm root -g) node tests/sudoku.browser.js <Ordner für Bilder>` und `… node tests/kopfrechnen.browser.js <Ordner für Bilder>` und `… node tests/mehr.browser.js <Ordner für Bilder>`.
+2. `bash tests/alle.sh <Ordner für Bilder>` ausführen (alle Tests gleichzeitig; braucht Node.js und Playwright).
 3. „Aktueller Stand“ in `CLAUDE.md` anpassen (die Versionsnummer dort prüft der Test).
 4. Auf `main` bringen (GitHub Pages, Ordner `/`). Damit ist die Version live.
 
