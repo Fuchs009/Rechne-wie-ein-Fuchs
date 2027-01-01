@@ -2,6 +2,12 @@
    Nach dem Gleichheitszeichen steht reines JSON bis zur Zeile mit "];", weil die alte Version diese Datei vor dem Update liest.
    Aufbau: [Version, Datum, [[Art (neu, anders, behoben), Symbol, Titel, Text], ...]] */
 window.FUCHS_NEUIGKEITEN=[
+["1.5.0","01.01.2027",[
+ ["neu", "🎮", "Zehn neue Spiele", "2048, Zahlen-Ziel, Rechen-Sudoku, Kakuro, Minenfuchs, Zahlenbild, Zahlenschloss, Zahlenreihe, Rechen-Memory und Schiebepuzzle."],
+ ["anders", "👆", "Ein Knopf für alle Spiele", "Oben öffnest du mit „Spiele“ die Auswahl. Auch Sudoku und Kopfrechnen findest du jetzt dort."],
+ ["neu", "🖍️", "Anleitungen mit Bildern", "Jedes Spiel hat seinen eigenen Info-Knopf mit gezeichneten Beispielen und Tricks."],
+ ["neu", "💾", "Jedes Spiel merkt sich alles", "Du kannst jederzeit wechseln. Spielstand und Bestwerte bleiben auf deinem Gerät."]
+]],
 ["1.4.0","01.01.2027",[
  ["neu", "🧩", "Sudoku ist da", "Oben neben dem Titel wechselst du jetzt das Spiel. Beim Sudoku gibt es 4×4, 6×6, 9×9 und Diagonal, von Leicht bis Fuchs-Profi."],
  ["neu", "⏱️", "Kopfrechnen auf Zeit", "Wie viele Aufgaben schaffst du in 30 Sekunden, 60 Sekunden oder 2 Minuten? Die App merkt sich deine Bestwerte."],

@@ -25,6 +25,7 @@ const server = http.createServer((q, r) => {
   const fertig = p => p.waitForFunction(() => document.querySelector('.s-cell') && !document.querySelector('.s-board.busy'));
   const feld = (p, i) => p.locator('.s-cell').nth(i).click();
   const zahl = (p, d) => p.locator('#sDigits button').nth(d - 1).click();
+  const spiel = async (p, name) => { await p.click('#gamesButton'); await p.click(`#gamesDialog [data-play=${name}]`); };
   const bild = (p, n, fullPage) => BILDER && p.screenshot({path: path.join(BILDER, n + '.png'), fullPage});
   const quer = async (p, wo) => assert(await p.evaluate(() => { const d = document.querySelector('dialog[open]') || document.documentElement; return d.scrollWidth - d.clientWidth; }) <= 0, 'zu breit: ' + wo);
   const loesen = async p => { const {game} = await stand(p); for (let i = 0; i < game.values.length; i++) if (game.values[i] !== game.solution[i]) { await feld(p, i); await zahl(p, +game.solution[i]); } };
@@ -34,7 +35,7 @@ const server = http.createServer((q, r) => {
     await bild(p, 'rechnen');
     await p.keyboard.press('1');
     const rechnen = await p.evaluate(() => localStorage.getItem('rechne-wie-ein-fuchs-v1'));
-    await p.click('[data-play=sudoku]'); await fertig(p);
+    await spiel(p, 'sudoku'); await fertig(p);
     assert(!await p.isVisible('#board')); await bild(p, 'sudoku-start');
     let {game} = await stand(p); const leer = [...game.values].flatMap((c, i) => c === '0' ? [i] : []), [a, c] = leer, falsch = d => d % 9 + 1;
     // Falsche Zahl, Zurück, Vorgabe geschützt
@@ -68,8 +69,8 @@ const server = http.createServer((q, r) => {
     assert.equal(nach.values, s.values); assert.deepEqual(nach.tips, s.tips); assert.match(await p.innerText('#sStatus'), /Willkommen zurück/);
     // Wechsel zurück: Rechenrätsel unverändert, Tasten wirken nur im sichtbaren Spiel
     await p.keyboard.press('5');
-    await p.click('[data-play=rechnen]'); const r2 = await p.evaluate(() => localStorage.getItem('rechne-wie-ein-fuchs-v1')); assert.deepEqual(JSON.parse(r2), JSON.parse(rechnen));
-    await p.click('[data-play=sudoku]');
+    await spiel(p, 'rechnen'); const r2 = await p.evaluate(() => localStorage.getItem('rechne-wie-ein-fuchs-v1')); assert.deepEqual(JSON.parse(r2), JSON.parse(rechnen));
+    await spiel(p, 'sudoku');
     // Sieg und Karte
     await loesen(p); assert.match(await p.innerText('#sStatus'), /Geschafft in .* mit 3 Tipps/); await bild(p, 'sudoku-sieg');
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#sSave')]);
@@ -84,7 +85,7 @@ const server = http.createServer((q, r) => {
   }
   async function arten(w, h) {
     const p = await offen(w, h);
-    await p.click('[data-play=sudoku]'); await fertig(p); await p.click('[data-toggle=sSettings]');
+    await spiel(p, 'sudoku'); await fertig(p); await p.click('[data-toggle=sSettings]');
     for (const art of ['k4', 'k6', 'k9', 'x9']) {
       await p.selectOption('#sVariant', art); await fertig(p);
       for (const stufe of await p.$$eval('#sLevel option', l => l.map(o => o.value))) {

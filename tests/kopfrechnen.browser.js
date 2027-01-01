@@ -21,6 +21,7 @@ const server = http.createServer((q, r) => {
     await p.goto(url);
     return p;
   };
+  const spiel = async (p, name) => { await p.click('#gamesButton'); await p.click(`#gamesDialog [data-play=${name}]`); };
   const bild = (p, n, fullPage) => BILDER && p.screenshot({path: path.join(BILDER, n + '.png'), fullPage});
   const quer = async (p, wo) => assert(await p.evaluate(() => { const d = document.querySelector('dialog[open]') || document.documentElement; return d.scrollWidth - d.clientWidth; }) <= 0, 'zu breit: ' + wo);
   const ergebnis = async p => { const [, a, z, c] = (await p.innerText('#kQuestion')).match(/(\d+) (.) (\d+)/); return String({'+': +a + +c, '−': a - c, '×': a * c, '÷': a / c}[z]); };
@@ -32,7 +33,7 @@ const server = http.createServer((q, r) => {
   async function ablauf(w, h) {
     const p = await offen(w, h);
     await p.clock.install(); await p.reload();
-    await p.click('[data-play=kopf]'); await quer(p, 'Start'); await bild(p, `kopf-start-${w}`);
+    await spiel(p, 'kopf'); await quer(p, 'Start'); await bild(p, `kopf-start-${w}`);
     assert(!await p.isVisible('#kKeyboard')); assert.equal(await p.innerText('#kBest'), '–');
     await p.click('#kStart'); assert(await p.isVisible('#kDigits'));
     for (let i = 0; i < 4; i++) await tippen(p, await ergebnis(p));
@@ -48,7 +49,7 @@ const server = http.createServer((q, r) => {
     // Zeit läuft, hält im Fenster und beim Spielwechsel an
     const t = await rest(p); await vor(p, 5); const t2 = await rest(p); assert(t - t2 >= 4 && t - t2 <= 6, `${t} → ${t2}`);
     await p.click('#infoButton'); assert(await p.isVisible('#kopfInfo')); await quer(p, 'Info'); await bild(p, `kopf-info-${w}`); await vor(p, 10); await p.locator('#kopfInfo .primary').click();
-    await p.click('[data-play=rechnen]'); await vor(p, 10); await p.click('[data-play=kopf]'); assert(t2 - await rest(p) <= 1, 'Pause');
+    await spiel(p, 'rechnen'); await vor(p, 10); await spiel(p, 'kopf'); assert(t2 - await rest(p) <= 1, 'Pause');
     // Einstellung ändern abgelehnt: Runde läuft weiter
     p.antwort = false; await p.click('[data-toggle=kSettings]'); await quer(p, 'Einstellungen'); await bild(p, `kopf-einstellungen-${w}`); await p.selectOption('#kLevel', 'schwer');
     assert.equal(p.fragen.length, 1); assert.equal(await p.inputValue('#kLevel'), 'leicht'); assert(await p.isVisible('#kTask')); p.antwort = true; await p.click('[data-toggle=kSettings]');

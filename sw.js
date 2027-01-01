@@ -1,10 +1,10 @@
 'use strict';
 // Bei jeder Veröffentlichung VERSION hier und APP_VERSION in app.js erhöhen.
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const PREFIX = 'rechne-wie-ein-fuchs-';
 const CACHE = PREFIX + VERSION;
 const SHELL = new URL('./', self.registration.scope).href;
-const ASSETS = ['style.css', 'fuchsfenster.css', 'fuchsfenster.js', 'neuigkeiten.js', 'fuchs.webp', 'game.js', 'app.js', 'sudoku.js', 'sudoku-app.js', 'kopfrechnen.js', 'kopfrechnen-app.js', 'spiele.js', 'manifest.webmanifest', 'fox.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
+const ASSETS = ['style.css', 'fuchsfenster.css', 'fuchsfenster.js', 'neuigkeiten.js', 'fuchs.webp', 'game.js', 'app.js', 'sudoku.js', 'sudoku-app.js', 'kopfrechnen.js', 'kopfrechnen-app.js', 'mehr-logik.js', 'mehr.js', 'mehr-spiele.js', 'spiele.js', 'manifest.webmanifest', 'fox.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 const urls = [SHELL, ...ASSETS.map(asset => new URL(asset, SHELL).href)];
 
 self.addEventListener('install', event => event.waitUntil((async () => {

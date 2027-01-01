@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.4.0'; // muss zu VERSION in sw.js passen
+const APP_VERSION = '1.5.0'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);
@@ -390,8 +390,8 @@ const updateWaiting = () => Boolean(registration && registration.waiting && navi
 // Update-Fenster des Fuchses und „Weiterleiten“ (fuchsfenster.js): Das Update-Fenster wartet, bis kein anderes Fenster offen ist.
 FuchsFenster.start({
   version: APP_VERSION, prefix: 'rechne-wie-ein-fuchs-', url: 'https://rechnen.fuchs-boule.de/', betreff: 'Rechne wie ein Fuchs',
-  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 Rechenrätsel, Sudoku und Kopfrechnen auf Zeit! Die App ist kostenlos und klappt auch ohne Internet:',
-  sicher: 'Deine Rätsel, Bestwerte und Einstellungen bleiben erhalten.',
+  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 13 Zahlenspiele in einer App: Rechenrätsel, Sudoku, 2048 und viele mehr! Die App ist kostenlos und klappt auch ohne Internet:',
+  sicher: 'Deine Spiele, Bestwerte und Einstellungen bleiben erhalten.',
   wartet: updateWaiting,
   installieren() { installRequested = true; updateText('Update wird installiert …'); registration.waiting.postMessage({type: 'SKIP_WAITING'}); }
 });
