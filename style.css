@@ -284,6 +284,13 @@ main:not([data-play="rechnen"]){max-width:620px}
 .lock{display:grid;gap:8px;width:min(100%,calc(var(--n)*62px + 110px));margin:auto}
 .lock-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center}
 .lock .m-cell{font-size:25px}
+.lock.lang{width:100%}
+.lang .lock-row{grid-template-columns:minmax(0,1fr);gap:4px}
+.lang .m-grid{gap:3px}
+.lang .m-cell{font-size:min(25px,calc(60cqw/var(--n)));border-radius:5px}
+.pins.zahl{align-items:center;gap:5px;font-weight:700;line-height:1.2}
+.pins.zahl i:not(:first-child){margin-left:9px}
+.lock-info{margin:0;color:var(--muted);font-size:14px}
 .lock .now{border-color:#7a99bd}
 .lock .tip{color:#f0c766}
 .pins{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}

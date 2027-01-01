@@ -51,6 +51,11 @@ test('Zahlenbild: alle Bilder und Zufallsmuster ohne Raten lösbar', () => {
 test('Zahlenschloss: Hinweise', () => {
   assert.deepEqual(M.pruefe('123', '426'), [1, 0]); assert.deepEqual(M.pruefe('625', '426'), [1, 1]); assert.deepEqual(M.pruefe('426', '426'), [3, 0]);
   mal(200, () => { const c = M.schloss(5, 6); assert.match(c, /^[1-6]{5}$/); assert.equal(new Set(c).size, 5); });
+  // Doppelte Ziffern zählen nur so oft, wie sie im Code stehen
+  assert.deepEqual(M.pruefe('355', '335'), [2, 0]); assert.deepEqual(M.pruefe('533', '335'), [1, 2]); assert.deepEqual(M.pruefe('1111', '1223'), [1, 0]); assert.deepEqual(M.pruefe('001', '100'), [1, 2]);
+  for (const max of [6, 9, 10]) for (let len = 3; len <= 12; len++) mal(50, () => {
+    const c = M.schloss(len, max); assert.match(c, max === 10 ? /^[0-9]+$/ : max === 9 ? /^[1-9]+$/ : /^[1-6]+$/); assert.equal(c.length, len); if (len <= max) assert.equal(new Set(c).size, len); assert.deepEqual(M.pruefe(c, c), [len, 0]);
+  });
 });
 test('Zahlenreihe: zehn verschiedene Reihen mit ganzen Zahlen ab 0', () => {
   for (const l of ['leicht', 'mittel', 'schwer']) mal(200, () => { const r = M.reihen(l); assert.equal(r.length, 10); assert.ok(r.every(x => x.row.length === 6 && x.row.every(k => Number.isInteger(k) && k >= 0 && k < 100000)), JSON.stringify(r)); });

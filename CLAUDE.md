@@ -17,6 +17,7 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 | 1.5.1 | fünf Spiele umbenannt | keine geschützten Namen, „damit mich keiner verklagen kann“ |
 | 1.5.2 | Doppelfuchs-Ziele 128 bis 1024 | siehe „Aktueller Stand“ |
 | 1.5.3 | Zeichnungen und Symbole in den Spielregeln aller Spiele, Schaubild vom Bildschirm | Spiele mit Schaubildern und Icons erklären, Notizen auf den neuesten Stand |
+| 1.5.4 | Zahlenschloss: Länge 3 bis 12, Ziffern auch 0 bis 9 | mehr Auswahl, schwerere Codes |
 
 ## Zusammenarbeit
 - Auf Deutsch antworten, einfach und Schritt für Schritt. Der Besitzer ist kein Entwickler und arbeitet meist am Android-Handy.
@@ -37,7 +38,7 @@ Aufbau, Tests und lokaler Start stehen in `README.md`.
 - `CNAME` nicht löschen. DNS liegt bei Febas: `rechnen` als CNAME auf `fuchs009.github.io`. „Enforce HTTPS“ ist an.
 - Bei einer neuen Subdomain zuerst den DNS-Eintrag anlegen, dann die Adresse bei GitHub eintragen. Andersherum merkt sich GitHub bis zu 24 Stunden die alte Antwort.
 
-## Aktueller Stand (Version 1.5.3, Januar 2027)
+## Aktueller Stand (Version 1.5.4, Januar 2027)
 Alle Spiele auf einen Blick. Das Kürzel steht in `data-play`, `data-game` und im Speicherschlüssel; es heißt teils noch wie früher und bleibt so.
 
 | Spiel | Kürzel | Worum es geht | Einstellungen |
@@ -64,6 +65,7 @@ Alle Spiele auf einen Blick. Das Kürzel steht in `data-play`, `data-game` und i
 - Alle erzeugten Rätsel sind lösbar: Rahmenfuchs und Summenfuchs eindeutig (Summenfuchs notfalls mit vorgegebenen Zahlen), Zahlenbild und Minenfuchs ohne Raten, Schiebepuzzle nach Paritätsprüfung. Neue Bilder in `BILDER` prüft der Test.
 - Kopfrechnen (`kopfrechnen.js`, `kopfrechnen-app.js`): 30, 60 oder 120 Sekunden, drei Stufen, wählbare Rechenarten, kein OK nötig. Gespeichert werden nur Einstellungen und Bestwerte, nicht die laufende Runde. Kurzanleitung `kopfInfo`.
 - Doppelfuchs: Ziele 128 bis 1024. Die Zahl 2048 ist ein bekannter Spielname und kommt deshalb in den Texten nicht vor; der Test prüft das. Der Besitzer sagte danach, als reine Zielzahl dürfe sie bleiben, nur der Name nicht. Will er höhere Ziele zurück, ist das also erlaubt (dann auch den Test anpassen).
+- Zahlenschloss: Länge 3 bis 12, Ziffern 1 bis 6, 1 bis 9 oder 0 bis 9 (`max` 10). Ist der Code länger, als es Ziffern gibt, dürfen Ziffern mehrfach vorkommen, sonst nie. Ab 6 Ziffern stehen die Hinweise als Anzahl unter dem Code.
 - Gitterfuchs: 4×4, 6×6, 9×9, Diagonal 9×9. Die Stufe richtet sich nach den nötigen Denkschritten (`solve` in `sudoku.js`), jedes Rätsel ist ohne Raten lösbar. Schwer und Fuchs-Profi nur bei 9×9. Notizen, Zurück, Tipp, Fehler und Zeit abschaltbar. Eigene Kurzanleitung `sudokuInfo`, eigene Regeln, eigene Ergebnis-Karte.
 - Kopfzeile: links Titel in zwei Zeilen, darunter Info-Knopf (i), in der Mitte der Knopf „Spiele“, rechts der Fuchs. Der Info-Knopf öffnet die Anleitung des laufenden Spiels, beim Rechenrätsel `infoDialog` („So wird gespielt“) mit bebilderter Kurzanleitung und 3 Beispielen.
 - Darunter in einer Zeile: links „Einstellungen“ (aufklappbar), rechts „Neues Spiel“. Dann Spielfeld und Tastatur.

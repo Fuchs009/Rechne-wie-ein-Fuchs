@@ -338,20 +338,23 @@
 
   // ---------- Zahlenschloss ----------
   const pins = ([a, b], n) => `<span class="pins" role="img" aria-label="${a} richtig, ${b} am falschen Platz">${'<i class="pg"></i>'.repeat(a)}${'<i class="py"></i>'.repeat(b)}${'<i></i>'.repeat(n - a - b)}</span>`;
+  // Ab 6 Ziffern stehen die Hinweise unter dem Code, als Punkt mit Anzahl
+  const pinZahl = ([a, b], n) => `<span class="pins zahl" role="img" aria-label="${a} richtig, ${b} am falschen Platz"><i class="pg"></i>${a}<i class="py"></i>${b}<i></i>${n - a - b}</span>`;
+  const doppelt = o => o.len > o.max;
   add('schloss', {
     name: 'Zahlenschloss', icon: '🔐', hint: 'Tippe einen Code ein und drücke OK.',
-    opts: [{k: 'len', label: 'Länge', d: 3, v: [[3, '3 Ziffern'], [4, '4 Ziffern'], [5, '5 Ziffern']]}, {k: 'max', label: 'Ziffern', d: 6, v: [[6, '1 bis 6'], [9, '1 bis 9']]}],
+    opts: [{k: 'len', label: 'Länge', d: 3, v: range(10).map(i => [i + 3, `${i + 3} Ziffern`])}, {k: 'max', label: 'Ziffern', d: 6, v: [[6, '1 bis 6'], [9, '1 bis 9'], [10, '0 bis 9']]}],
     create: o => ({code: M.schloss(o.len, o.max), g: '', log: []}),
-    valid: (s, o) => typeof s.code === 'string' && /^[1-9]+$/.test(s.code) && s.code.length === o.len && Array.isArray(s.log) && s.log.every(g => /^[1-9]+$/.test(g) && g.length === o.len) && /^[1-9]*$/.test(s.g),
+    valid: (s, o) => typeof s.code === 'string' && /^\d+$/.test(s.code) && s.code.length === o.len && Array.isArray(s.log) && s.log.every(g => /^\d+$/.test(g) && g.length === o.len) && /^\d*$/.test(s.g) && s.g.length <= o.len,
     board(s, o) {
       const row = (g, cls, extra) => `<div class="lock-row"><div class="m-grid gap" style="--n:${o.len}">${range(o.len).map(i => `<div class="m-cell num ${cls}">${g[i] || ''}</div>`).join('')}</div>${extra}</div>`;
-      return `<div class="lock" style="--n:${o.len}">${s.log.map(g => row(g, g === s.code ? 'good' : '', pins(M.pruefe(g, s.code), o.len))).join('')}${s.done === 'shown' ? row(s.code, 'tip', '<span>Lösung</span>') : s.done ? '' : row(s.g, 'now', '<span class="pins sel"></span>')}</div>`;
+      return `<div class="lock${o.len > 5 ? ' lang' : ''}" style="--n:${o.len}">${s.log.map(g => row(g, g === s.code ? 'good' : '', (o.len > 5 ? pinZahl : pins)(M.pruefe(g, s.code), o.len))).join('')}${s.done === 'shown' ? row(s.code, 'tip', '<span>Lösung</span>') : s.done ? '' : row(s.g, 'now', '<span class="pins sel"></span>')}${doppelt(o) && !s.done ? '<p class="lock-info">Ziffern dürfen mehrfach vorkommen.</p>' : ''}</div>`;
     },
-    keys: (s, o) => `<div class="s-digits" style="--n:${o.max}">${range(o.max).map(k => `<button type="button" data-key="${k + 1}" ${s.g.includes(k + 1) ? 'disabled' : ''}>${k + 1}</button>`).join('')}</div><div class="m-switch"><button type="button" data-key="del">⌫ Löschen</button><button type="button" data-key="ok" class="primary">OK</button></div>`,
+    keys: (s, o) => `<div class="${o.max > 9 ? 'k-digits' : 's-digits'}" style="--n:${o.max}">${[...'1234567890'.slice(0, o.max)].map(k => `<button type="button" data-key="${k}" ${!doppelt(o) && s.g.includes(k) ? 'disabled' : ''}>${k}</button>`).join('')}</div><div class="m-switch"><button type="button" data-key="del">⌫ Löschen</button><button type="button" data-key="ok" class="primary">OK</button></div>`,
     tap() {},
     press(s, o, k) {
       if (k === 'del') { s.g = s.g.slice(0, -1); return; }
-      if (k !== 'ok') { if (s.g.length < o.len && !s.g.includes(k)) { s.g += k; s.moved = true; } return; }
+      if (k !== 'ok') { if (s.g.length < o.len && (doppelt(o) || !s.g.includes(k))) { s.g += k; s.moved = true; } return; }
       if (s.g.length < o.len) { tell(`Der Code hat ${o.len} Ziffern.`, 'error'); return; }
       if (s.log.includes(s.g)) { tell('Diesen Code hattest du schon.', 'error'); return; }
       const [a, b] = M.pruefe(s.g, s.code);
@@ -362,13 +365,14 @@
     },
     solve: s => `Der Code war ${s.code}.`, stat: s => ['Versuche', s.log.length], score: s => s.log.length, low: true,
     card: (s, o) => ({cols: o.len + 2, cells: s.log.slice(-10).flatMap(g => { const [a, b] = M.pruefe(g, s.code); return [...[...g].map(c => ({t: c, f: g === s.code ? '#21864e' : '#253346'})), {t: a, f: '#1f5c3c'}, {t: b, f: '#a3740f'}]; })}),
-    info: ziel('Knacke den geheimen Zahlencode. Jede Ziffer kommt darin höchstens einmal vor.')
-      + schritte('Tippe einen Code ein und drücke <b>OK</b>.', 'Die Punkte daneben zeigen, wie nah du dran bist.', 'Kombiniere und probiere weiter, bis alle Punkte grün sind.')
-      + `<h3>🚦 Das bedeuten die Punkte</h3><ul class="info-list"><li>${pins([1, 0], 1)}<span><b>Grün:</b> Eine Ziffer stimmt und steht richtig.</span></li><li>${pins([0, 1], 1)}<span><b>Gelb:</b> Eine Ziffer kommt vor, steht aber falsch.</span></li><li>${pins([0, 0], 1)}<span><b>Grau:</b> Eine Ziffer kommt nicht vor.</span></li></ul><p>Achtung: Die Punkte verraten nicht, <b>welche</b> Ziffer gemeint ist. Das musst du herausfinden.</p>`
+    info: ziel('Knacke den geheimen Zahlencode. Er hat 3 bis 12 Ziffern, die Länge wählst du unter <b>Einstellungen</b>.')
+      + schritte('Tippe einen Code ein und drücke <b>OK</b>.', 'Die Punkte neben oder unter dem Code zeigen, wie nah du dran bist.', 'Kombiniere und probiere weiter, bis alle Punkte grün sind.')
+      + `<h3>🚦 Das bedeuten die Punkte</h3><ul class="info-list"><li>${pins([1, 0], 1)}<span><b>Grün:</b> Eine Ziffer stimmt und steht richtig.</span></li><li>${pins([0, 1], 1)}<span><b>Gelb:</b> Eine Ziffer kommt vor, steht aber falsch.</span></li><li>${pins([0, 0], 1)}<span><b>Grau:</b> Eine Ziffer kommt nicht vor.</span></li></ul><p>Achtung: Die Punkte verraten nicht, <b>welche</b> Ziffer gemeint ist. Das musst du herausfinden.</p><p>Ab 6 Ziffern steht neben jedem Punkt eine Zahl: ${pinZahl([3, 2], 8)} heißt 3 richtig, 2 am falschen Platz, 3 kommen nicht vor.</p>`
       + beispiel('Beispiel: Der Code ist 4 2 6', `<div class="fig-list two">${fig(3, '1 2 3', 'Versuch 1 2 3')}<p>${pins([1, 0], 3)} Die 2 steht richtig.</p>${fig(3, '6 2 5', 'Versuch 6 2 5')}<p>${pins([1, 1], 3)} Die 2 passt, die 6 steht falsch.</p>${fig(3, '4:g 2:g 6:g', 'Versuch 4 2 6, alles richtig')}<p>${pins([3, 0], 3)} Geknackt! 🎉</p></div>`)
+      + '<h3>🔁 Kommen Ziffern doppelt vor?</h3><p>Meistens nicht. Nur wenn der Code länger ist, als es verschiedene Ziffern gibt, dürfen sie mehrfach vorkommen, zum Beispiel bei 12 Ziffern. Dann steht es unter dem Code.</p>'
       + knoepfe(['⌫', 'Löschen', 'Entfernt die letzte Ziffer.'], ['🏆', 'Bestwert', 'So wenige Versuche hast du schon einmal gebraucht.'])
-      + passt(['🐣', 'Einsteiger', '3 Ziffern von 1 bis 6'], ['🦊', 'Fortgeschrittene', '4 Ziffern von 1 bis 6'], ['🏆', 'Profis', '5 Ziffern von 1 bis 9']),
-    regeln: '<h2>📖 Regeln</h2><ul><li>Der Code besteht aus verschiedenen Ziffern. Auch in deinem Versuch kommt jede Ziffer nur einmal vor.</li><li>Zuerst stehen die grünen Punkte, dann die gelben, dann die grauen. Ihre Reihenfolge hat nichts mit der Stelle im Code zu tun.</li><li>Du hast beliebig viele Versuche. Denselben Code kannst du nicht zweimal prüfen.</li></ul>' + kasten('So schließt du etwas aus', fig(6, '1 2 3 🟢:o ⚪:o ⚪:o', 'Versuch 1 2 3: ein grüner Punkt', 30) + fig(6, '1 4 5 ⚪:o ⚪:o ⚪:o', 'Versuch 1 4 5: kein Treffer', 30) + '<p>Der zweite Versuch trifft nichts, also kommt die 1 nicht vor. Dann steht entweder die 2 oder die 3 schon richtig.</p>') + '<p>Der Unterschied zum Rechenrätsel: Dort zeigt jedes Feld seine eigene Farbe, hier bekommst du nur die Anzahl.</p>'
+      + passt(['🐣', 'Einsteiger', '3 Ziffern von 1 bis 6'], ['🦊', 'Fortgeschrittene', '4 Ziffern von 1 bis 6'], ['🏆', 'Profis', '5 Ziffern von 1 bis 9'], ['🔥', 'Ganz Mutige', '12 Ziffern von 0 bis 9']),
+    regeln: '<h2>📖 Regeln</h2><ul><li>Der Code hat 3 bis 12 Ziffern. Du wählst, ob sie von 1 bis 6, von 1 bis 9 oder von 0 bis 9 gehen. Die 0 darf auch vorne stehen.</li><li>Normalerweise kommt jede Ziffer höchstens einmal vor, auch in deinem Versuch.</li><li>Ist der Code länger, als es verschiedene Ziffern gibt, dürfen Ziffern mehrfach vorkommen. Das ist so ab 7 Ziffern bei 1 bis 6, ab 10 Ziffern bei 1 bis 9 und ab 11 Ziffern bei 0 bis 9.</li><li>Zuerst stehen die grünen Punkte, dann die gelben, dann die grauen. Ab 6 Ziffern steht stattdessen neben jeder Farbe die Anzahl. Die Reihenfolge der Punkte hat nichts mit der Stelle im Code zu tun.</li><li>Du hast beliebig viele Versuche. Denselben Code kannst du nicht zweimal prüfen.</li></ul>' + kasten('So schließt du etwas aus', fig(6, '1 2 3 🟢:o ⚪:o ⚪:o', 'Versuch 1 2 3: ein grüner Punkt', 30) + fig(6, '1 4 5 ⚪:o ⚪:o ⚪:o', 'Versuch 1 4 5: kein Treffer', 30) + '<p>Der zweite Versuch trifft nichts, also kommt die 1 nicht vor. Dann steht entweder die 2 oder die 3 schon richtig.</p>') + kasten('Wenn Ziffern doppelt vorkommen', fig(7, '3 3 5 ?:o ?:o ?:o ?:o', 'Der Code beginnt mit 3 3 5', 30) + fig(7, '3 5 5 ?:o ?:o ?:o ?:o', 'Der Versuch beginnt mit 3 5 5', 30) + '<p>Oben der Code, unten dein Versuch. Die 3 und die hintere 5 stehen richtig. Die andere 5 zählt nicht mehr, wenn im Code keine zweite 5 steckt.</p>') + '<p>Der Unterschied zum Rechenrätsel: Dort zeigt jedes Feld seine eigene Farbe, hier bekommst du nur die Anzahl.</p>'
   });
 
   // ---------- Zahlenreihe ----------

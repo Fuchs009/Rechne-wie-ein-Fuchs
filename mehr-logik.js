@@ -334,9 +334,13 @@ const Mehr = (() => {
   }
 
   // ---------- Zahlenschloss ----------
-  const schloss = (len, max) => shuffle(range(max).map(i => i + 1)).slice(0, len).join('');
+  // max 10 heißt 0 bis 9. Ist der Code länger, als es Ziffern gibt, dürfen Ziffern mehrfach vorkommen.
+  const schloss = (len, max) => {
+    const z = [...'1234567890'.slice(0, max)];
+    return (len > max ? range(len).map(() => any(z)) : shuffle(z).slice(0, len)).join('');
+  };
   // [richtige Ziffer am richtigen Platz, richtige Ziffer am falschen Platz]
-  const pruefe = (g, code) => { const hit = [...g].filter((c, i) => c === code[i]).length; return [hit, [...g].filter(c => code.includes(c)).length - hit]; };
+  const pruefe = (g, code) => { const hit = [...g].filter((c, i) => c === code[i]).length; const zahl = (t, c) => t.split(c).length - 1; return [hit, [...new Set(g)].reduce((n, c) => n + Math.min(zahl(g, c), zahl(code, c)), 0) - hit]; };
 
   // ---------- Zahlenreihe ----------
   function reihe(level) {
