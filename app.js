@@ -3,7 +3,7 @@ const APP_VERSION = '1.4.0'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);
-const opInputs = [...document.querySelectorAll('.choices input')];
+const opInputs = [...document.querySelectorAll('#settings .choices input')];
 const checkedOps = () => opInputs.filter(e => e.checked).map(e => e.value);
 
 let state = {n: 9, mode: 'mixed', allowed: [...OPS], secret: '', guess: [], history: [], done: false, won: false, cursor: 0, finishedAt: 0};
@@ -289,7 +289,7 @@ function downloadBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 let creatingCard = false;
-// Gemeinsam für Rechenrätsel und Sudoku
+// Gemeinsam für alle Spiele
 async function exportCard(share, {build, buttons, filename, tell}) {
   if (creatingCard) return;
   creatingCard = true;
@@ -344,7 +344,7 @@ $('reveal').onclick = () => {
 $('share').onclick = () => exportRound(true);
 $('save').onclick = () => exportRound(false);
 document.addEventListener('keydown', e => {
-  if (document.querySelector('main').classList.contains('sudoku') || e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]') || e.target.closest('select,input,summary,a')) return;
+  if (document.querySelector('main').dataset.play !== 'rechnen' || e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]') || e.target.closest('select,input,summary,a')) return;
   if (e.key === 'Enter' && e.target.closest('button')) return;
   const c = {'×': '*', '÷': '/', ':': '/', '−': '-', x: '*', X: '*'}[e.key] || e.key;
   if (!(c.length === 1 && SYMBOLS.includes(c)) && !['Enter', 'Backspace', 'ArrowLeft', 'ArrowRight'].includes(c)) return;
@@ -352,7 +352,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest('button')) e.target.blur();
   press(c);
 });
-addEventListener('rechnen-sichtbar', render); // nach dem Wechsel vom Sudoku zurück (sudoku-app.js)
+addEventListener('spiel', e => { if (e.detail === 'rechnen') render(); }); // Wechsel der Spiele, siehe spiele.js
 // Auf-/Zuklappen; von zwei Knöpfen in derselben Zeile ist immer nur ein Bereich offen.
 document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => {
   const open = b.getAttribute('aria-expanded') !== 'true';
@@ -390,8 +390,8 @@ const updateWaiting = () => Boolean(registration && registration.waiting && navi
 // Update-Fenster des Fuchses und „Weiterleiten“ (fuchsfenster.js): Das Update-Fenster wartet, bis kein anderes Fenster offen ist.
 FuchsFenster.start({
   version: APP_VERSION, prefix: 'rechne-wie-ein-fuchs-', url: 'https://rechnen.fuchs-boule.de/', betreff: 'Rechne wie ein Fuchs',
-  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 Errate die geheime Rechnung oder löse Sudokus! Die App ist kostenlos und klappt auch ohne Internet:',
-  sicher: 'Deine Rätsel und deine Einstellungen bleiben erhalten.',
+  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 Rechenrätsel, Sudoku und Kopfrechnen auf Zeit! Die App ist kostenlos und klappt auch ohne Internet:',
+  sicher: 'Deine Rätsel, Bestwerte und Einstellungen bleiben erhalten.',
   wartet: updateWaiting,
   installieren() { installRequested = true; updateText('Update wird installiert …'); registration.waiting.postMessage({type: 'SKIP_WAITING'}); }
 });

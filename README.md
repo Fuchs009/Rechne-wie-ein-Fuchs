@@ -1,6 +1,6 @@
 # Rechne wie ein Fuchs
 
-Rechenrätsel und Sudoku als installierbare, offlinefähige Web-App (PWA). Kein Build-Schritt, keine Abhängigkeiten.
+Rechenrätsel, Sudoku und Kopfrechnen auf Zeit als installierbare, offlinefähige Web-App (PWA). Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -8,7 +8,9 @@ Rechenrätsel und Sudoku als installierbare, offlinefähige Web-App (PWA). Kein 
 | `game.js` | Spiellogik: Rätsel erzeugen, prüfen, Farbsignale |
 | `app.js` | Oberfläche, Speichern, Ergebnis-Karte, Installation, Updates |
 | `sudoku.js` | Sudoku-Logik: Rätsel erzeugen, Schwierigkeit bestimmen, Tipps |
-| `sudoku-app.js` | Sudoku-Oberfläche, Spielstand, Ergebnis-Karte, Wechsel zwischen den Spielen |
+| `sudoku-app.js` | Sudoku-Oberfläche, Spielstand, Ergebnis-Karte |
+| `kopfrechnen.js`, `kopfrechnen-app.js` | Kopfrechnen: Aufgaben, Oberfläche, Bestwerte |
+| `spiele.js` | Wechsel zwischen den Spielen |
 | `fuchsfenster.js`, `fuchsfenster.css`, `fuchs.webp` | Update-Fenster, „Was ist neu?“, Weiterleiten (in allen Fuchs-Apps gleich) |
 | `neuigkeiten.js` | Änderungen je Version |
 | `sw.js` | Offline-Betrieb und Updates |
@@ -16,7 +18,7 @@ Rechenrätsel und Sudoku als installierbare, offlinefähige Web-App (PWA). Kein 
 ## Neue Version veröffentlichen
 
 1. `VERSION` in `sw.js` und `APP_VERSION` in `app.js` auf dieselbe neue Nummer setzen und oben in `neuigkeiten.js` eintragen, was neu ist. Sonst erhalten installierte Apps das Update nicht.
-2. `node --test tests/*.test.js` ausführen, dazu `NODE_PATH=$(npm root -g) node tests/sudoku.browser.js <Ordner für Bilder>`.
+2. `node --test tests/*.test.js` ausführen, dazu `NODE_PATH=$(npm root -g) node tests/sudoku.browser.js <Ordner für Bilder>` und `… node tests/kopfrechnen.browser.js <Ordner für Bilder>`.
 3. „Aktueller Stand“ in `CLAUDE.md` anpassen (die Versionsnummer dort prüft der Test).
 4. Auf `main` bringen (GitHub Pages, Ordner `/`). Damit ist die Version live.
 

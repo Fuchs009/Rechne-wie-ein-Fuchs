@@ -18,7 +18,7 @@ button:disabled{opacity:.4;cursor:default}
 .hero h1{font-size:clamp(19px,5.6vw,34px);line-height:1.15;margin:0;white-space:nowrap}
 .info-button{width:44px;padding:0;display:grid;place-items:center start;background:none;border:0}
 .info-button span{width:32px;height:32px;display:grid;place-items:center;border:2px solid var(--light);border-radius:50%;color:var(--light);font:italic 700 20px/1 Georgia,serif}
-.fox-sticker{width:auto;height:clamp(84px,27vw,122px)}
+.fox-sticker{width:auto;max-width:none;height:clamp(78px,27vw,122px)}
 
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 10px}
 .count{display:flex;align-items:center;justify-content:space-between;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:0 14px;color:var(--muted);font-size:14px}
@@ -37,7 +37,7 @@ button:disabled{opacity:.4;cursor:default}
 .bottom-bar .toggle{font-size:14px;padding:8px 10px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:13px;color:var(--muted)}
-.field select{width:100%;font-size:16px;color:var(--text)}
+.field select{width:100%;padding:10px 6px;font-size:16px;color:var(--text)}
 fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}
 legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
 .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -140,12 +140,11 @@ dialog>.primary{width:100%;margin-top:8px}
 @keyframes badgePop{0%,100%{opacity:0;transform:translate(-50%,-8px) scale(.9)}12%,74%{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.particle{display:none}button:active{transform:none}}
 
-/* Wechsel zwischen den Spielen und Sudoku */
+/* Wechsel zwischen den Spielen, Sudoku, Kopfrechnen */
 .games{display:grid;gap:5px}
 .games button{min-height:38px;padding:4px 6px;font-size:clamp(13px,3.7vw,16px);font-weight:650;background:var(--field);border-color:var(--line);color:var(--muted);white-space:nowrap}
 .games button[aria-pressed="true"]{background:var(--light);border-color:var(--light);color:#142339}
-.games .soon{border-style:dashed;background:none;font-weight:500;opacity:.6}
-main.sudoku{max-width:620px}
+main:not([data-play="rechnen"]){max-width:620px}
 .switches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .switches label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;cursor:pointer}
 .switches input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--green)}
@@ -191,3 +190,29 @@ main.sudoku{max-width:620px}
 .s-mini .edge-b{border-bottom:2px solid #8fabca}
 .s-mini .hit{background:var(--green)}
 .info-goal .s-mini{margin:0;flex:0 1 132px;min-width:0}
+
+.k-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 16px;margin-top:12px}
+.k-top{display:flex;justify-content:space-between;color:var(--muted);font-size:15px}
+.k-top strong{font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
+.k-track{height:8px;border-radius:4px;background:var(--bg);overflow:hidden;margin-top:8px}
+#kBar{height:100%;width:100%;background:#4fc483;border-radius:4px}
+#kBar.low{background:#e0737a}
+.k-idle,.k-task{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center}
+.k-idle{flex-direction:column;gap:10px}
+.k-idle p{font-size:17px}
+.k-idle button{min-width:190px;min-height:52px;font-size:18px}
+.k-task{flex-wrap:wrap;gap:8px 12px;font-size:clamp(34px,11vw,54px);font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.k-answer{min-width:2.1em;padding:0 .25em;border:2px solid #7a99bd;border-radius:10px;background:var(--field)}
+.k-answer.empty{color:#7d90a6}
+.k-answer.bad{background:var(--red);border-color:transparent}
+.k-result{text-align:center;padding-top:14px}
+.k-result>strong{font-size:64px;line-height:1}
+.k-record{color:#f0c766;font-weight:700}
+.k-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;font-size:14px;font-weight:650;text-align:left}
+.k-list li{padding:6px 9px;border-radius:7px;background:var(--green);color:#fff}
+.k-list .slip{background:var(--yellow)}
+.k-list .skip{background:#3a4a5e}
+.k-digits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.k-digits button{min-height:56px;padding:0;font-size:25px;font-weight:650}
+.k-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.k-tools button{font-size:15px}

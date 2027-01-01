@@ -2,7 +2,7 @@
 // Oberfläche für Sudoku. Nutzt $, celebrate, exportCard, roundedRect, cardText und loadImage aus app.js und die Logik aus sudoku.js.
 (() => {
   const {VARIANTS, LEVELS, geo, solve, attempt, correct, levelsOf} = Sudoku;
-  const KEY = 'rechne-wie-ein-fuchs-sudoku-v1', GAME_KEY = 'rechne-wie-ein-fuchs-spiel', MAX_TIME = 359999;
+  const KEY = 'rechne-wie-ein-fuchs-sudoku-v1', MAX_TIME = 359999;
   const opts = {variant: 'k9', level: 'leicht', errors: true, clock: true};
   let game = null, sel = 0, noteMode = false, undo = [], cells = [], job = 0, busy = false, active = false;
   // game: {variant, level, given, solution, values, notes (Bitmasken), tips (Feldnummern), time (Sekunden), done, won, finishedAt}
@@ -363,21 +363,12 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
   addEventListener('pagehide', keep);
 
-  // ---------- Wechsel zwischen Rechenrätsel und Sudoku ----------
-  function show(name) {
+  addEventListener('spiel', e => {
     keep();
-    active = name === 'sudoku';
-    document.querySelectorAll('[data-game]').forEach(el => { el.hidden = el.dataset.game !== name; });
-    document.querySelectorAll('[data-play]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.play === name)));
-    document.querySelector('main').classList.toggle('sudoku', active);
-    $('infoButton').dataset.open = active ? 'sudokuInfo' : 'infoDialog';
-    $('celebration').replaceChildren();
-    try { localStorage.setItem(GAME_KEY, name); } catch { /* z. B. privater Modus */ }
-    if (!active) window.dispatchEvent(new Event('rechnen-sichtbar'));
-    else if (game) render();
-    else if (!busy) newGame();
-  }
-  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') show(b.dataset.play); });
+    active = e.detail === 'sudoku';
+    if (active && game) render();
+    else if (active && !busy) newGame();
+  });
 
   // Kleine Beispielfelder in Anleitung und Regeln: data-mini = 16 Zeichen, Punkt = leer; data-hit = grün markierte Felder
   document.querySelectorAll('[data-mini]').forEach(el => {
@@ -399,7 +390,4 @@
   if (game && game.won) tell(winText(), 'ok');
   else if (game && game.done) tell('Das ist die Lösung. Beim nächsten Mal klappt es!');
   else if (started()) tell('Willkommen zurück! Dein Sudoku wartet.');
-  let first = 'rechnen';
-  try { if (localStorage.getItem(GAME_KEY) === 'sudoku') first = 'sudoku'; } catch { /* z. B. privater Modus */ }
-  show(first);
 })();
