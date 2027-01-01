@@ -140,7 +140,7 @@ dialog>.primary{width:100%;margin-top:8px}
 @keyframes badgePop{0%,100%{opacity:0;transform:translate(-50%,-8px) scale(.9)}12%,74%{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.particle{display:none}button:active{transform:none}}
 
-/* Wechsel zwischen den Spielen, Sudoku, Kopfrechnen */
+/* Wechsel zwischen den Spielen, Gitterfuchs, Kopfrechnen */
 .games-button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:8px 3px;background:var(--light);border-color:var(--light);color:#142339;font-weight:750;font-size:clamp(16px,4.6vw,19px);white-space:nowrap}
 .games-button small{max-width:100%;white-space:normal;line-height:1.15;font-size:clamp(11px,3.4vw,13px);letter-spacing:-.01em;font-weight:600;color:#3a4f6b}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:8px}

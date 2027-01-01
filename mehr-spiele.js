@@ -24,10 +24,10 @@
   const ZURUECK = ['↩', 'Zurück', 'Macht deinen letzten Schritt ungeschehen.'];
   const tipps = s => ['Tipps', s.tips];
 
-  // ---------- 2048 ----------
+  // ---------- Doppelfuchs ----------
   const FARBE = {2: '#33465c', 4: '#3b5a7d', 8: '#2f6f9f', 16: '#1f7f8f', 32: '#21864e', 64: '#5b8c2a', 128: '#a3740f', 256: '#b85c1a', 512: '#a63840', 1024: '#8a3f9c', 2048: '#c79a1e', 4096: '#d9731a'};
   add('z2048', {
-    name: '2048', icon: '🔢', hint: 'Wische über das Feld oder nutze die Pfeile.',
+    name: 'Doppelfuchs', icon: '🔢', hint: 'Wische über das Feld oder nutze die Pfeile.',
     opts: [{k: 'ziel', label: 'Ziel', d: 2048, v: [[256, '256 (Kinder)'], [512, '512'], [1024, '1024'], [2048, '2048'], [4096, '4096 (Profi)']]}, {k: 'n', label: 'Feld', d: 4, v: [[4, '4×4'], [5, '5×5 (leichter)']]}],
     create(o) { const v = Array(o.n * o.n).fill(0); M.z2048.add(v); M.z2048.add(v); return {v, points: 0, old: null, fresh: [], hit: []}; },
     valid: (s, o) => Array.isArray(s.v) && s.v.length === o.n * o.n && s.v.every(x => x === 0 || x in FARBE) && Number.isInteger(s.points) && Array.isArray(s.fresh) && Array.isArray(s.hit),
@@ -52,7 +52,7 @@
     },
     stat: s => ['Punkte', s.points], score: s => s.points, always: true,
     card: (s, o) => ({cols: o.n, cells: s.v.map(x => ({t: x || '', f: FARBE[x] || '#1b2430', z: x > 999 ? .34 : .42}))}),
-    info: ziel('Schiebe gleiche Zahlen zusammen, bis die Zielzahl entsteht, zum Beispiel 2048.')
+    info: ziel('Schiebe gleiche Zahlen zusammen, bis die Zielzahl entsteht.')
       + flow(fig(2, '2:b 2:b', 'Zwei Kacheln mit 2'), fig(1, '4:b', 'Eine Kachel mit 4'), fig(1, '8:b', 'Eine Kachel mit 8'), fig(1, '…:o', 'und so weiter', 30))
       + schritte('Wische nach links, rechts, oben oder unten. Alle Zahlen rutschen dorthin.', 'Treffen sich zwei gleiche Zahlen, werden sie zu einer doppelt so großen.', 'Nach jedem Zug kommt eine neue 2 oder 4 dazu.', 'Ist das Feld voll und nichts geht mehr, ist die Runde vorbei.')
       + beispiel('Beispiel: nach links wischen', flow(fig(4, '- 2:b - 2:b 4:b - 8:b -', 'Vorher: 2 und 2 in der ersten Reihe, 4 und 8 in der zweiten', 30), fig(4, '4:g - - - 4:b 8:b - -', 'Nachher: 4 in der ersten Reihe, 4 und 8 links in der zweiten', 30)) + '<p>Die beiden 2 werden zur 4. Die 4 und die 8 sind verschieden, sie rutschen nur nach links.</p>')
@@ -116,7 +116,7 @@
     regeln: '<h2>Rechnen</h2><ul><li>Jede Zahl darfst du nur einmal benutzen. Jedes Zwischenergebnis wird eine neue Zahl und darf weiter benutzt werden.</li><li>Erlaubt sind Plus, Minus, Mal und Geteilt. Zwischenergebnisse müssen ganze Zahlen ab 1 sein.</li><li>Übrige Zahlen stören nicht. Es gibt oft mehrere richtige Wege, und jeder zählt.</li></ul><h2>Hilfe</h2><p>Der <b>Tipp</b> nennt dir einen Schritt eines sicheren Weges. Bist du schon auf diesem Weg, nennt er den nächsten. Jedes Ziel ist erreichbar.</p>'
   });
 
-  // ---------- Gemeinsames Zahlenfeld für Rechen-Sudoku und Kakuro ----------
+  // ---------- Gemeinsames Zahlenfeld für Rahmenfuchs und Summenfuchs ----------
   // s: val, note, fix (vorgegeben), tipAt, sel, noteOn, undo; d liefert: sol(s), cells(s), peers(s, i), max(s), w(s), deco(s, i)
   function zahlenfeld(d) {
     const start = (size, given) => ({val: given ? [...given] : Array(size).fill(0), note: Array(size).fill(0), tipAt: [], noteOn: false, undo: [], tips: 0});
@@ -199,10 +199,10 @@
   const FELDHILFE = [['✏️', 'Notizen', 'Schreibe kleine Merkzahlen in ein Feld.'], TIPP, ZURUECK, ['⌫', 'Löschen', 'Leert das gewählte Feld.'], ['⚙️', 'Einstellungen', 'Wähle Größe und Schwierigkeit. „Fehler anzeigen“ färbt falsche Zahlen sofort rot.']];
   const FELDREGELN = '<h2>Hilfen</h2><ul><li><b>Notizen:</b> Kleine Merkzahlen. Sie verschwinden, sobald du die Zahl an passender Stelle einsetzt.</li><li><b>Tipp:</b> Verbessert zuerst eine falsche Zahl. Sonst füllt er dein gewähltes Feld oder ein anderes leeres. Tipps sind gelb und bleiben stehen.</li><li><b>Fehler anzeigen:</b> In den Einstellungen abschaltbar, dann ist es schwerer.</li></ul>';
 
-  // ---------- Rechen-Sudoku ----------
+  // ---------- Rahmenfuchs ----------
   const ken = zahlenfeld({sol: s => s.sol, cells: s => range(s.n * s.n), max: s => s.n, w: s => s.n, peers: (s, i) => range(s.n * s.n).filter(j => j !== i && (j % s.n === i % s.n || Math.floor(j / s.n) === Math.floor(i / s.n)))});
   add('rechensudoku', {
-    name: 'Rechen-Sudoku', icon: '🧮', hint: '',
+    name: 'Rahmenfuchs', icon: '🧮', hint: '',
     opts: [{k: 'n', label: 'Größe', d: 4, v: [[4, '4×4'], [5, '5×5'], [6, '6×6']]}, {k: 'art', label: 'Rechenarten', d: 'pm', v: [['pm', 'Plus, Minus'], ['alle', 'Alle vier']]}, FEHLER],
     create: o => ({...M.rechensudoku(o.n, o.art === 'alle'), ...ken.start(o.n * o.n), sel: 0}),
     valid: (s, o) => s.n === o.n && ken.valid(s, o.n * o.n) && s.cages.flatMap(c => c.cells).length === o.n * o.n,
@@ -226,11 +226,11 @@
     regeln: '<h2>Regeln</h2><ul><li>Bei 4×4 benutzt du die Zahlen 1 bis 4, bei 5×5 die 1 bis 5 und bei 6×6 die 1 bis 6.</li><li>Jede Zahl steht in jeder Zeile und jeder Spalte genau einmal.</li><li>Die Zahlen in einem dicken Rahmen ergeben mit dem Rechenzeichen das angegebene Ergebnis. Die Reihenfolge ist egal. Bei Minus und Geteilt beginnst du mit der größeren Zahl.</li><li>Innerhalb eines Rahmens darf eine Zahl doppelt vorkommen, wenn sie nicht in derselben Zeile oder Spalte steht.</li><li>Jedes Rätsel hat genau eine Lösung.</li></ul>' + FELDREGELN
   });
 
-  // ---------- Kakuro ----------
+  // ---------- Summenfuchs ----------
   const kakPeers = (s, i) => s.runs.filter(r => r.cells.includes(i)).flatMap(r => r.cells).filter(j => j !== i);
   const kak = zahlenfeld({sol: s => s.sol, cells: s => s.cells, max: () => 9, w: s => s.w, peers: kakPeers});
   add('kakuro', {
-    name: 'Kakuro', icon: '✳️', hint: '',
+    name: 'Summenfuchs', icon: '✳️', hint: '',
     opts: [{k: 'w', label: 'Größe', d: 5, v: [[5, 'Klein'], [7, 'Mittel'], [9, 'Groß']]}, FEHLER],
     create(o) { const k = M.kakuro(o.w); return {...k, ...kak.start(o.w * o.w, k.given), sel: k.cells.find(i => !k.given[i])}; },
     valid: (s, o) => s.w === o.w && kak.valid(s, o.w * o.w) && ints(s.given, o.w * o.w, 0, 9) && s.cells.includes(s.sel) && s.runs.every(r => Number.isInteger(r.sum) && Array.isArray(r.cells)),
@@ -412,9 +412,9 @@
     regeln: '<h2>Diese Regeln kommen vor</h2><ul><li><b>Leicht:</b> immer dasselbe dazu oder weg, oder verdoppeln.</li><li><b>Mittel:</b> größere Schritte, mal 3, abwechselnde Schritte oder Schritte, die jedes Mal um 1 wachsen.</li><li><b>Schwer:</b> Quadratzahlen, die letzten beiden Zahlen zusammenzählen, zwei Reihen im Wechsel, Verdoppeln mit Zusatz und Ähnliches.</li></ul><h2>Wertung</h2><p>Du hast für jede Reihe beliebig viele Versuche. Als Bestwert zählen nur Reihen, die du auf Anhieb gelöst hast. Am Ende siehst du alle zehn Reihen mit ihrer Regel.</p>'
   });
 
-  // ---------- Rechen-Memory ----------
+  // ---------- Fuchspaare ----------
   add('memory', {
-    name: 'Rechen-Memory', icon: '🃏', hint: 'Decke zwei Karten auf.',
+    name: 'Fuchspaare', icon: '🃏', hint: 'Decke zwei Karten auf.',
     opts: [{k: 'paare', label: 'Karten', d: 6, v: [[6, '12 Karten'], [8, '16 Karten'], [10, '20 Karten']]}, {k: 'art', label: 'Aufgaben', d: 'plus', v: [['plus', 'Plus und Minus'], ['mal', 'Einmaleins'], ['mix', 'Gemischt']]}],
     create: o => ({cards: M.memory(o.paare, o.art), up: [], got: [], moves: 0}),
     valid: (s, o) => Array.isArray(s.cards) && s.cards.length === o.paare * 2 && s.cards.every(c => Number.isInteger(c.r) && /^[\d +−×÷]+$/.test(c.t)) && [s.up, s.got].every(a => Array.isArray(a) && a.every(i => i in s.cards)) && Number.isInteger(s.moves),

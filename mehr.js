@@ -145,7 +145,7 @@ const MehrSpiele = (() => {
   const exportGame = share => {
     if (!s || s.done !== 'won') return;
     const round = s;
-    exportCard(share, {build: buildCard, buttons: [$('mShare'), $('mSave')], filename: def.name.replace(/[^\wäöüÄÖÜß]+/g, '-') + '-Fuchs.png', tell: (t, type) => { if (s === round) tell(t, type); }});
+    exportCard(share, {build: buildCard, buttons: [$('mShare'), $('mSave')], filename: 'Rechne wie ein Fuchs - ' + def.name + '.png', tell: (t, type) => { if (s === round) tell(t, type); }});
   };
 
   // ---------- Bedienung ----------

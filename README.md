@@ -1,14 +1,14 @@
 # Rechne wie ein Fuchs
 
-13 Zahlenspiele (Rechenrätsel, Sudoku, Kopfrechnen, 2048 und mehr) als installierbare, offlinefähige Web-App (PWA). Kein Build-Schritt, keine Abhängigkeiten.
+13 Zahlenspiele (Rechenrätsel, Gitterfuchs, Kopfrechnen und mehr) als installierbare, offlinefähige Web-App (PWA). Kein Build-Schritt, keine Abhängigkeiten.
 
 | Datei | Inhalt |
 | --- | --- |
 | `index.html`, `style.css` | Seite, Kurzanleitung (Info-Knopf), Spielregeln, Impressum, Datenschutz |
 | `game.js` | Spiellogik: Rätsel erzeugen, prüfen, Farbsignale |
 | `app.js` | Oberfläche, Speichern, Ergebnis-Karte, Installation, Updates |
-| `sudoku.js` | Sudoku-Logik: Rätsel erzeugen, Schwierigkeit bestimmen, Tipps |
-| `sudoku-app.js` | Sudoku-Oberfläche, Spielstand, Ergebnis-Karte |
+| `sudoku.js` | Logik für „Gitterfuchs“: Rätsel erzeugen, Schwierigkeit bestimmen, Tipps |
+| `sudoku-app.js` | Oberfläche für „Gitterfuchs“, Spielstand, Ergebnis-Karte |
 | `kopfrechnen.js`, `kopfrechnen-app.js` | Kopfrechnen: Aufgaben, Oberfläche, Bestwerte |
 | `mehr-logik.js` | Logik der zehn weiteren Spiele: Rätsel erzeugen und prüfen |
 | `mehr.js` | Gemeinsames Gerüst dafür: Einstellungen, Spielstand, Bestwerte, Tasten, Ergebnis-Karte |

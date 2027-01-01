@@ -1,5 +1,5 @@
 'use strict';
-// Oberfläche für Sudoku. Nutzt $, celebrate, exportCard, roundedRect, cardText und loadImage aus app.js und die Logik aus sudoku.js.
+// Oberfläche für Gitterfuchs. Nutzt $, celebrate, exportCard, roundedRect, cardText und loadImage aus app.js und die Logik aus sudoku.js.
 (() => {
   const {VARIANTS, LEVELS, geo, solve, attempt, correct, levelsOf} = Sudoku;
   const KEY = 'rechne-wie-ein-fuchs-sudoku-v1', MAX_TIME = 359999;
@@ -147,7 +147,7 @@
     busy = true;
     $('celebration').replaceChildren();
     render();
-    tell('Sudoku wird erstellt …');
+    tell('Rätsel wird erstellt …');
     let found = null;
     while (!found) {
       await new Promise(ok => setTimeout(ok));
@@ -163,7 +163,7 @@
     render();
   }
   function askNew(variant, level) {
-    if (started() && !confirm('Aktuelles Sudoku beenden und neu starten?')) { syncSettings(); return; }
+    if (started() && !confirm('Aktuelles Rätsel beenden und neu starten?')) { syncSettings(); return; }
     opts.variant = variant;
     opts.level = levelsOf(variant).includes(level) ? level : levelsOf(variant).at(-1);
     syncSettings();
@@ -184,7 +184,7 @@
     game.finishedAt = Date.now();
     undo = [];
     tell(winText(), 'ok');
-    celebrate('Sudoku gelöst');
+    celebrate('Rätsel gelöst');
     return true;
   }
   const playable = () => game && !busy && !game.done;
@@ -265,7 +265,7 @@
     ctx.fillRect(0, 0, width, height);
     const top = 110, stamp = new Date(finishedAt || Date.now()).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'});
     text('Rechne wie ein Fuchs', pad, top + 64, 60, '#f5f7fb', 750, inner - 236);
-    text('Sudoku gelöst!', pad, top + 128, 42, '#dfeaf8', 650, inner - 236);
+    text('Gitterfuchs: gelöst!', pad, top + 128, 42, '#dfeaf8', 650, inner - 236);
     text(stamp, pad, top + 180, 28, '#9fb0c5', 400, inner - 236);
     const old = document.querySelector('.fox-sticker'), img = old.complete && old.naturalWidth ? old : await loadImage(old.src);
     const scale = Math.min(210 / img.naturalWidth, 232 / img.naturalHeight);
@@ -304,7 +304,7 @@
   const exportSudoku = share => {
     if (!game.won) return;
     const round = game;
-    exportCard(share, {build: buildCard, buttons: [$('sShare'), $('sSave')], filename: 'Sudoku-Fuchs.png', tell: (t, type) => { if (game === round) tell(t, type); }});
+    exportCard(share, {build: buildCard, buttons: [$('sShare'), $('sSave')], filename: 'Gitterfuchs.png', tell: (t, type) => { if (game === round) tell(t, type); }});
   };
 
   // ---------- Bedienung ----------
@@ -350,7 +350,7 @@
     e.preventDefault();
   });
 
-  // ---------- Zeit: läuft nur, wenn das Sudoku wirklich zu sehen ist ----------
+  // ---------- Zeit: läuft nur, wenn das Rätsel wirklich zu sehen ist ----------
   let last = performance.now();
   setInterval(() => {
     const now = performance.now(), passed = Math.min(2, (now - last) / 1000);
@@ -389,5 +389,5 @@
   syncSettings();
   if (game && game.won) tell(winText(), 'ok');
   else if (game && game.done) tell('Das ist die Lösung. Beim nächsten Mal klappt es!');
-  else if (started()) tell('Willkommen zurück! Dein Sudoku wartet.');
+  else if (started()) tell('Willkommen zurück! Dein Rätsel wartet.');
 })();

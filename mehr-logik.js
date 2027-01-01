@@ -9,7 +9,7 @@ const Mehr = (() => {
   const sign = c => ({'-': '−', '*': '×', '/': '÷'}[c] || c);
   const near = (i, w, h) => { const x = i % w, y = Math.floor(i / w), r = []; for (let b = y - 1; b <= y + 1; b++) for (let a = x - 1; a <= x + 1; a++) if ((a !== x || b !== y) && a >= 0 && b >= 0 && a < w && b < h) r.push(b * w + a); return r; };
 
-  // ---------- 2048 ----------
+  // ---------- Doppelfuchs ----------
   const z2048 = {
     add(v) { const free = range(v.length).filter(i => !v[i]); if (!free.length) return -1; const i = any(free); v[i] = Math.random() < .9 ? 2 : 4; return i; },
     // dir: 0 links, 1 oben, 2 rechts, 3 unten
@@ -92,7 +92,7 @@ const Mehr = (() => {
     return run();
   }
 
-  // ---------- Rechen-Sudoku ----------
+  // ---------- Rahmenfuchs ----------
   function cageCheck(cage, v, n) {
     const nums = cage.cells.map(i => v[i]).filter(Boolean), rest = cage.cells.length - nums.length, {op, t} = cage;
     if (op === '=') return !nums.length || nums[0] === t;
@@ -152,7 +152,7 @@ const Mehr = (() => {
   }
   const adjacent = ([a, b], n) => b - a === n || (b - a === 1 && b % n > 0);
 
-  // ---------- Kakuro: Feld w × w, oberste Zeile und linke Spalte sind immer schwarz ----------
+  // ---------- Summenfuchs: Feld w × w, oberste Zeile und linke Spalte sind immer schwarz ----------
   const combos = (() => {
     const t = {};
     for (let m = 1; m < 512; m++) { let s = 0; for (let d = 0; d < 9; d++) if (m >> d & 1) s += d + 1; (t[bits(m) + '-' + s] ||= []).push(m); }
@@ -357,7 +357,7 @@ const Mehr = (() => {
     return out;
   }
 
-  // ---------- Rechen-Memory: jedes Ergebnis kommt genau einmal vor ----------
+  // ---------- Fuchspaare: jedes Ergebnis kommt genau einmal vor ----------
   function memory(pairs, kind) {
     const seen = new Set(), cards = [];
     while (seen.size < pairs) {

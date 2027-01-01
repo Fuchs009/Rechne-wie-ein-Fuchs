@@ -3,7 +3,7 @@
   "name": "Rechne wie ein Fuchs",
   "short_name": "Rechenfuchs",
   "lang": "de",
-  "description": "13 Zahlenspiele von Rechenrätsel über Sudoku bis 2048 – für Kinder und Profis.",
+  "description": "13 Zahlenspiele zum Rechnen und Knobeln – für Kinder und Profis.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

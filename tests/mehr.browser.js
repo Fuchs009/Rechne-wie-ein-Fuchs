@@ -46,6 +46,29 @@ const server = http.createServer((q, r) => {
   };
   const ids = Object.keys(loesen);
 
+  // Geschützte oder heikle Spielnamen dürfen nirgends sichtbar sein (Wunsch des Besitzers)
+  async function namen() {
+    const p = await offen(400, 860), alle = await p.$$eval('#gamesDialog [data-play]', l => l.map(e => e.dataset.play));
+    assert.equal(alle.length, 13);
+    const verboten = /memory|sudoku|kakuro|kenken|mastermind|minesweeper|nonogramm?|picross|wordle|(?<!oder |1024, )2048/i;
+    for (const id of alle) {
+      await p.evaluate(x => document.querySelector(`#gamesDialog [data-play=${x}]`).click(), id);
+      if (ids.includes(id)) await fertig(p, id);
+      await p.evaluate(() => document.querySelector('.info-button, #infoButton')?.click());
+      const text = await p.evaluate(() => {
+        const d = document.documentElement.cloneNode(true);
+        d.querySelectorAll('script,style,option').forEach(e => e.remove());
+        return [document.title, d.textContent, JSON.stringify(window.FUCHS_NEUIGKEITEN || ''), ...[...d.querySelectorAll('*')].flatMap(e => ['aria-label', 'title', 'alt', 'content', 'placeholder'].map(a => e.getAttribute(a) || ''))].join('\n');
+      });
+      assert(text.length > 5000 && /Impressum/.test(text) && /Datenschutz/.test(text));
+      const t = text.match(verboten);
+      assert(!t, `${id}: verbotener Name „${t && text.slice(Math.max(0, t.index - 40), t.index + 30)}“`);
+      await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+    }
+    for (const f of ['neuigkeiten.js', 'manifest.webmanifest']) assert(!verboten.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f);
+    await p.context().close();
+  }
+
   // Jede Einstellung jedes Spiels einmal gewinnen
   async function gewinnen(id) {
     const p = await offen(400, 860);
@@ -63,7 +86,7 @@ const server = http.createServer((q, r) => {
     }
     await p.waitForTimeout(100);
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#mSave')]); if (BILDER) await d.saveAs(path.join(BILDER, `karte-${id}.png`));
-    assert.match(d.suggestedFilename(), /^[\wäöü-]+-Fuchs\.png$/i);
+    assert.match(d.suggestedFilename(), /^Rechne wie ein Fuchs - [\wäöü-]+\.png$/i);
     await p.reload(); assert(await p.isVisible('#mAgain')); assert.equal((await stand(p, id)).s.done, 'won');
     // Lösung anzeigen, kaputter Spielstand
     await p.click('#mAgain'); await fertig(p, id);
@@ -130,7 +153,7 @@ const server = http.createServer((q, r) => {
     await p.reload(); await spiel(p, 'schloss'); assert.match(await p.innerText('#mStatus'), /Willkommen zurück/);
   }
   const teil = process.argv[3]; // optional nur ein Spiel
-  await Promise.all(teil ? [gewinnen(teil)] : [ansicht(320, 640), ansicht(400, 860), ansicht(1000, 800), bedienung()]);
+  await Promise.all(teil ? [gewinnen(teil)] : [ansicht(320, 640), ansicht(400, 860), ansicht(1000, 800), bedienung(), namen()]);
   if (!teil) for (let i = 0; i < ids.length; i += 4) await Promise.all(ids.slice(i, i + 4).map(gewinnen));
   assert.deepEqual(fehler, []);
   console.log('Weitere Spiele: alles in Ordnung'); process.exit(0);

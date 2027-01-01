@@ -1,5 +1,5 @@
 'use strict';
-// Reine Sudoku-Logik ohne Oberfläche (auch unter Node testbar). Felder sind von 0 an zeilenweise nummeriert, 0 = leer.
+// Reine Logik für Gitterfuchs ohne Oberfläche (auch unter Node testbar). Felder sind von 0 an zeilenweise nummeriert, 0 = leer.
 const Sudoku = (() => {
   // bw × bh = Breite und Höhe eines Blocks; givens = Zahl der Vorgaben, bei der das Leeren je Stufe aufhört.
   // anyTier: 4×4 ist immer mit den einfachsten Schritten lösbar, dort unterscheidet nur die Zahl der Vorgaben die Stufen.

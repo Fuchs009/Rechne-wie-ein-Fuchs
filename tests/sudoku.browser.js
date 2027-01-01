@@ -74,7 +74,7 @@ const server = http.createServer((q, r) => {
     // Sieg und Karte
     await loesen(p); assert.match(await p.innerText('#sStatus'), /Geschafft in .* mit 3 Tipps/); await bild(p, 'sudoku-sieg');
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#sSave')]);
-    assert.equal(d.suggestedFilename(), 'Sudoku-Fuchs.png'); if (BILDER) await d.saveAs(path.join(BILDER, 'karte.png'));
+    assert.equal(d.suggestedFilename(), 'Gitterfuchs.png'); if (BILDER) await d.saveAs(path.join(BILDER, 'karte.png'));
     await p.reload(); assert.match(await p.innerText('#sStatus'), /Geschafft/); assert(await p.isVisible('#sAgain'));
     // Lösung anzeigen
     await p.click('#sAgain'); await p.waitForFunction(() => !document.querySelector('#sKeyboard').hidden); await p.click('#sReveal');
