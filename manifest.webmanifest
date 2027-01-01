@@ -3,7 +3,7 @@
   "name": "Rechne wie ein Fuchs",
   "short_name": "Rechenfuchs",
   "lang": "de",
-  "description": "Errate die geheime Gleichung – das Rechenrätsel für Kinder und Profis.",
+  "description": "Errate die geheime Gleichung oder löse Sudokus – für Kinder und Profis.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

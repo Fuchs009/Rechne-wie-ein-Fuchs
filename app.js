@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '1.3.1'; // muss zu VERSION in sw.js passen
+const APP_VERSION = '1.4.0'; // muss zu VERSION in sw.js passen
 const STORAGE_KEY = 'rechne-wie-ein-fuchs-v1';
 const SHARE_FILENAME = 'Rechne wie ein Fuchs.png';
 const $ = id => document.getElementById(id);
@@ -111,10 +111,10 @@ function revealRow() {
   else if (r.top < 6) scrollBy(0, r.top - 10);
 }
 
-function celebrate() {
+function celebrate(text = 'Rätsel gelöst') {
   const wrap = $('celebration'), badge = document.createElement('div'), note = document.createElement('small');
   badge.className = 'win-badge';
-  note.textContent = 'Rätsel gelöst';
+  note.textContent = text;
   badge.append('🦊 Fuchsstark!', note);
   const particles = Array.from({length: 34}, () => {
     const p = document.createElement('span');
@@ -209,6 +209,12 @@ function settingsForCard() {
 }
 function roundedRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 async function loadImage(src){return await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
+function cardText(ctx,str,x,y,size,color='#f5f7fb',weight=400,maxW=Infinity,align='left'){
+  ctx.font=`${weight} ${size}px system-ui, sans-serif`;
+  while(ctx.measureText(str).width>maxW&&size>12){size--;ctx.font=`${weight} ${size}px system-ui, sans-serif`;}
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(str,x,y);
+  ctx.textAlign='left';
+}
 async function buildShareCardBlob(){
   // Capture the completed round before any asynchronous image work.
   const length=state.n, rows=state.history.map(h=>({g:[...h.g],m:[...h.m]})), settings=settingsForCard();
@@ -232,12 +238,7 @@ async function buildShareCardBlob(){
   const rowH=(historyH-historyHead-inset)/rows.length;
   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=totalH;
   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Kein Bildspeicher verfügbar.');
-  function text(str,x,y,size,color='#f5f7fb',weight=400,maxW=Infinity,align='left'){
-    ctx.font=`${weight} ${size}px system-ui, sans-serif`;
-    while(ctx.measureText(str).width>maxW&&size>12){size--;ctx.font=`${weight} ${size}px system-ui, sans-serif`;}
-    ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(str,x,y);
-    ctx.textAlign='left';
-  }
+  const text=(...a)=>cardText(ctx,...a);
   const bg=ctx.createLinearGradient(0,0,0,totalH);bg.addColorStop(0,'#10151d');bg.addColorStop(1,'#15202d');ctx.fillStyle=bg;ctx.fillRect(0,0,width,totalH);
   const fox=document.querySelector('.fox-sticker');
   let y=margin;
@@ -278,27 +279,27 @@ async function buildShareCardBlob(){
 const canShareFiles = (() => {
   try { return navigator.canShare({files: [new File([''], 'test.png', {type: 'image/png'})]}); } catch { return false; }
 })();
-function downloadBlob(blob) {
+function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url;
-  a.download = SHARE_FILENAME;
+  a.download = filename;
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 let creatingCard = false;
-async function exportCard(share) {
-  if (!state.won || creatingCard) return;
+// Gemeinsam für Rechenrätsel und Sudoku
+async function exportCard(share, {build, buttons, filename, tell}) {
+  if (creatingCard) return;
   creatingCard = true;
-  $('share').disabled = $('save').disabled = true;
-  const round = state, tell = (text, type) => { if (state === round) say(text, type); };
+  buttons.forEach(b => { b.disabled = true; });
   try {
     tell('Ergebnis-Karte wird erstellt …');
-    const blob = await buildShareCardBlob();
+    const blob = await build();
     if (share) {
       try {
-        await navigator.share({files: [new File([blob], SHARE_FILENAME, {type: 'image/png'})], title: 'Rechne wie ein Fuchs'});
+        await navigator.share({files: [new File([blob], filename, {type: 'image/png'})], title: 'Rechne wie ein Fuchs'});
         tell('Ergebnis-Karte geteilt.', 'ok');
         return;
       } catch (err) {
@@ -306,15 +307,20 @@ async function exportCard(share) {
         console.warn('Teilen nicht möglich, stattdessen Download:', err);
       }
     }
-    downloadBlob(blob);
+    downloadBlob(blob, filename);
     tell('Bild gespeichert.', 'ok');
   } catch (err) {
     console.error(err);
     tell('Die Ergebnis-Karte konnte nicht erstellt werden. Bitte versuche es erneut.', 'error');
   } finally {
     creatingCard = false;
-    $('share').disabled = $('save').disabled = false;
+    buttons.forEach(b => { b.disabled = false; });
   }
+}
+function exportRound(share) {
+  if (!state.won) return;
+  const round = state;
+  exportCard(share, {build: buildShareCardBlob, buttons: [$('share'), $('save')], filename: SHARE_FILENAME, tell: (text, type) => { if (state === round) say(text, type); }});
 }
 
 // ---------- Bedienung ----------
@@ -335,10 +341,10 @@ $('reveal').onclick = () => {
   say('Lösung: ' + solutionText());
   render();
 };
-$('share').onclick = () => exportCard(true);
-$('save').onclick = () => exportCard(false);
+$('share').onclick = () => exportRound(true);
+$('save').onclick = () => exportRound(false);
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]') || e.target.closest('select,input,summary,a')) return;
+  if (document.querySelector('main').classList.contains('sudoku') || e.ctrlKey || e.altKey || e.metaKey || document.querySelector('dialog[open]') || e.target.closest('select,input,summary,a')) return;
   if (e.key === 'Enter' && e.target.closest('button')) return;
   const c = {'×': '*', '÷': '/', ':': '/', '−': '-', x: '*', X: '*'}[e.key] || e.key;
   if (!(c.length === 1 && SYMBOLS.includes(c)) && !['Enter', 'Backspace', 'ArrowLeft', 'ArrowRight'].includes(c)) return;
@@ -346,6 +352,7 @@ document.addEventListener('keydown', e => {
   if (e.target.closest('button')) e.target.blur();
   press(c);
 });
+addEventListener('rechnen-sichtbar', render); // nach dem Wechsel vom Sudoku zurück (sudoku-app.js)
 // Auf-/Zuklappen; von zwei Knöpfen in derselben Zeile ist immer nur ein Bereich offen.
 document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => {
   const open = b.getAttribute('aria-expanded') !== 'true';
@@ -383,8 +390,8 @@ const updateWaiting = () => Boolean(registration && registration.waiting && navi
 // Update-Fenster des Fuchses und „Weiterleiten“ (fuchsfenster.js): Das Update-Fenster wartet, bis kein anderes Fenster offen ist.
 FuchsFenster.start({
   version: APP_VERSION, prefix: 'rechne-wie-ein-fuchs-', url: 'https://rechnen.fuchs-boule.de/', betreff: 'Rechne wie ein Fuchs',
-  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 Errate die geheime Rechnung! Das Rechenrätsel ist kostenlos und klappt auch ohne Internet:',
-  sicher: 'Dein Rätsel und deine Einstellungen bleiben erhalten.',
+  text: 'Kennst du schon „Rechne wie ein Fuchs“? 🦊 Errate die geheime Rechnung oder löse Sudokus! Die App ist kostenlos und klappt auch ohne Internet:',
+  sicher: 'Deine Rätsel und deine Einstellungen bleiben erhalten.',
   wartet: updateWaiting,
   installieren() { installRequested = true; updateText('Update wird installiert …'); registration.waiting.postMessage({type: 'SKIP_WAITING'}); }
 });
